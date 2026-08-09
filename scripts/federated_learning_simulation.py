@@ -61,7 +61,7 @@ def main():
         for node in nodes:
             node.local_weights = np.copy(global_w)
             
-    print("\nSimulation complete. Differential privacy (\u03b5=0.5) applied successfully.")
+    print("\nSimulation complete. Differential privacy (epsilon=0.5) applied successfully.")
 
 if __name__ == '__main__':
     main()

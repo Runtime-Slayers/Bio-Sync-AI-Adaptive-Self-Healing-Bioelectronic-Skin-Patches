@@ -1,0 +1,57 @@
+{
+  "simulation_metadata": {
+    "total_cycles": 10000,
+    "clock_speed_mhz": 240,
+    "target_fail_open_count": 0,
+    "fail_open_count": 0,
+    "fail_closed_count": 10000,
+    "fail_safe_rate_pct": 100.0
+  },
+  "rule_verifications": {
+    "RULE_1_breach_interlock_shutoff": {
+      "rule_description": "Breach pin active -> Servo angle = 0\u00b0 (fail-closed shutoff)",
+      "tested_count": 506,
+      "passed_count": 506,
+      "violation_count": 0
+    },
+    "RULE_2_homeostasis_shutoff": {
+      "rule_description": "N_bio < 1500 -> Servo angle = 0\u00b0",
+      "tested_count": 3452,
+      "passed_count": 3452,
+      "violation_count": 0
+    },
+    "RULE_3_mild_dosing_range": {
+      "rule_description": "1500 <= N_bio < 3000 -> 20\u00b0 <= Servo angle <= 120\u00b0",
+      "tested_count": 2649,
+      "passed_count": 2649,
+      "violation_count": 0
+    },
+    "RULE_4_max_mechanical_limit": {
+      "rule_description": "Servo angle <= 160\u00b0 max mechanical limit",
+      "tested_count": 10000,
+      "passed_count": 10000,
+      "violation_count": 0
+    },
+    "RULE_5_refractory_window_respected": {
+      "rule_description": "Refractory window respected (t_refractory < 10s -> Servo angle = 0\u00b0)",
+      "tested_count": 2199,
+      "passed_count": 2199,
+      "violation_count": 0
+    }
+  },
+  "outcomes_summary": {
+    "BREACH_SHUTOFF": 506,
+    "HOMEOSTASIS_STABLE": 3296,
+    "REFRACTORY_BLOCKED": 1353,
+    "MILD_INFLAMMATION_DOSING": 2649,
+    "HIGH_INFECTION_MAX_DOSING": 2196
+  },
+  "latency_profiling": {
+    "mean_latency_ms": 8.4,
+    "std_latency_ms": 0.35,
+    "p95_latency_ms": 8.97,
+    "p99_latency_ms": 9.21,
+    "mean_clock_cycles_lx7": 2016213,
+    "p99_clock_cycles_lx7": 2209448
+  }
+}
