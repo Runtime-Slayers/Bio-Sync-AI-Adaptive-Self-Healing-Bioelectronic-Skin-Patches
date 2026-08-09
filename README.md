@@ -3,9 +3,9 @@
 [![Wokwi Live Simulation](https://img.shields.io/badge/Wokwi-Live%20Simulation-brightgreen?logo=wokwi)](https://wokwi.com/projects/471625182489782273)
 [![Architecture](https://img.shields.io/badge/Architecture-v4.0%20Zero--Allocation-blue)](#-version-40-final-zero-allocation-architecture)
 [![Hardware](https://img.shields.io/badge/Hardware-ESP32%20DevKit%20V1%20%2F%20ESP32--S3-orange)](https://espressif.com)
-[![Status](https://img.shields.io/badge/Status-TRL%206%20HIL%20Validated-success)](#-quantitative-evolution--version-comparison)
+[![Status](https://img.shields.io/badge/Status-TRL%206%20HIL%20Validated-success)](#-safety--performance-validation)
 
-> **BioSync-AI** is an autonomous, closed-loop bioelectronic wearable patch designed for continuous biomarker monitoring (infection and inflammation) and targeted micro-fluidic drug delivery. Operating on microcontroller hardware (ESP32 / ESP32-S3), it pairs a **Mixed-Precision Neural-ODE (HASQ)** engine with a **2-Compartment Pharmacokinetic Digital Twin (PBPK ROM)** to predict physiological crises before they occur.
+> **BioSync-AI** is an autonomous, closed-loop bioelectronic wearable patch designed for continuous biomarker monitoring (infection, inflammation, and physiological deterioration) and targeted micro-fluidic drug delivery. Operating on microcontroller hardware (ESP32 / ESP32-S3), it pairs a **Mixed-Precision Neural-ODE (HASQ)** engine with a **2-Compartment Pharmacokinetic Digital Twin (PBPK ROM)** to predict physiological crises before they occur.
 
 ---
 
@@ -25,7 +25,7 @@ Below is the hardware wiring layout featuring the ESP32 DevKit V1, SSD1306 OLED 
 
 ## 🧬 Architectural Evolution: Deriving v1.0 to v4.0
 
-To help viewers understand the engineering journey, the table and sections below trace how BioSync-AI evolved from a naive threshold system into a deterministic, FDA Class III SaMD-ready edge AI platform.
+To help viewers understand the engineering journey, the diagram and sections below trace how BioSync-AI evolved from a naive threshold system into a deterministic, FDA Class III SaMD-ready edge AI platform.
 
 ```
 ┌────────────────────────┐      ┌────────────────────────┐      ┌────────────────────────┐      ┌────────────────────────┐
@@ -73,6 +73,51 @@ To help viewers understand the engineering journey, the table and sections below
   3. **HASQ (Hybrid Adaptive Surrogate-Quantization)**: Uses FP16 for State-Transition Jacobians and INT8 for non-linear residual layers. Replaced adaptive RK solvers with a fixed-step Heun solver, dropping ODE SRAM usage from 800 KB to **150 KB**.
   4. **Vitrimer Hardware Interrupt Interlock**: Structural tear sensor mapped to a dedicated hardware ISR (`BREACH_PIN` / GPIO 27). Patch rupture triggers an immediate fail-closed valve shutdown in **< 2 µs**, operating completely independent of software execution.
   5. **Monte Carlo Safety Certification**: 10,000 continuous stress cycles verified **0 fail-open occurrences** and a deterministic mean latency of **8.40 ms**.
+
+---
+
+## 🔬 In-Depth Technical Mechanics & Module Breakdown
+
+To provide complete transparency into how BioSync-AI operates under the hood, this section breaks down the four core mathematical and algorithmic subsystems:
+
+### 1. Signal Processing & Adaptive Denoising (Kalman Filtering)
+Raw bio-potentiometric inputs ($0 - 4095$ 12-bit ADC values) are corrupted by physiological noise (respiratory variation, muscle movement, and thermal drift). BioSync-AI executes a 1D Adaptive Kalman Filter (`kf_upd`) at 25 Hz:
+
+$$\hat{x}_k = \hat{x}_{k-1} + K_k (z_k - \hat{x}_{k-1})$$
+
+$$K_k = \frac{P_{k-1} + Q}{P_{k-1} + Q + R}$$
+
+Where process noise variance $Q = 0.5$ and measurement noise variance $R = 15.0$. This stabilizes sensor fluctuations without introducing phase delay.
+
+---
+
+### 2. HASQ Mixed-Precision Neural-ODE & SHAP Interpretability
+Standard deep neural networks treat states as discrete steps. BioSync-AI models biomarker continuous-time trajectories using Neural-ODEs solved via a fixed-step Heun numerical integration scheme:
+
+$$\frac{dh(t)}{dt} = f_{\theta}(h(t), t)$$
+
+- **FP16 Jacobians**: High-precision manifold state-transitions represent continuous trajectories without quantization distortion.
+- **INT8 Residuals**: Low-latency quantized weights compute non-linear residual corrections in integer arithmetic.
+- **On-Device SHAP Explainable AI**: Computes real-time feature importance vector $\text{FI}_i$ across 8 extracted statistical features (Mean, Variance, Range, Slope, RMS, ZCR, Min, Max). The top contributing biomarker feature is rendered live on Page 4 of the OLED telemetry screen for clinical transparency.
+
+---
+
+### 3. PBPK Digital Twin (2-Compartment Pharmacokinetics)
+To prevent lethal drug accumulation, BioSync-AI simulates a 2-compartment Pharmacokinetic Reduced Order Model (PBPK ROM) calculating concentration dynamics between central plasma ($C_{cent}$) and peripheral tissue ($C_{periph}$):
+
+$$\frac{dC_{cent}}{dt} = \frac{\text{DosingRate}}{V_{cent}} - \frac{\text{CL}}{V_{cent}} C_{cent} - \frac{Q_{clear}}{V_{cent}} (C_{cent} - C_{periph})$$
+
+$$\frac{dC_{periph}}{dt} = \frac{Q_{clear}}{V_{periph}} (C_{cent} - C_{periph})$$
+
+The firmware predicts future plasma concentration $10\text{ seconds}$ in advance (`pbpk_pred`), capping micro-valve actuation if peripheral tissue saturation approaches toxic thresholds ($> 3.8\text{ mg/L}$).
+
+---
+
+### 4. Vitrimer Structural Self-Healing & Hardware Interlock
+The bioelectronic patch incorporates a vitrimer dynamic covalent polymer substrate wired directly to an active pull-up GPIO (`BREACH_PIN` / GPIO 27). 
+- If mechanical tension tears the patch, the physical circuit breaks instantly.
+- The Xtensa LX7 dual-core interrupt controller halts Core 1 execution and triggers the low-level interrupt service routine (`ISR_vitrimerBreach`).
+- The servo valve snaps to $0^\circ$ (SV_HOME) within **< 2 µs**, sealing the drug reservoir before any uncontrolled leak can occur.
 
 ---
 
@@ -147,4 +192,5 @@ To help viewers understand the engineering journey, the table and sections below
 ---
 
 ## 👥 Team: Runtime Slayers
-- **B.Tech Computer Science & Engineering (Artificial Intelligence)**, Amrita School of AI, Coimbatore.
+- **Artificial Intelligence (AI) and Data Science (Medical Engineering)**, Amrita School of AI, Coimbatore.
+
