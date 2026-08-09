@@ -147,8 +147,4 @@ To help viewers understand the engineering journey, the table and sections below
 ---
 
 ## 👥 Team: Runtime Slayers
-- **Likith Palakurthi** (Team Lead & Embedded AI Firmware Architect)
 - **B.Tech Computer Science & Engineering (Artificial Intelligence)**, Amrita School of AI, Coimbatore.
-
----
-*Developed for the Shailesh Rao ARC30 Challenge showcase.*
