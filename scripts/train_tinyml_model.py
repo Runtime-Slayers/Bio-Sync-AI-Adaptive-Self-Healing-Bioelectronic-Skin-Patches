@@ -32,7 +32,7 @@ def generate_biosignal_dataset(n_samples=5000, window_size=128):
     labels = ["STABLE", "MILD_INFLAMMATION", "HIGH_INFECTION", "CRITICAL"]
 
     for cls in range(4):
-        for  _in range(n_samples // 4):
+        for _ in range(n_samples // 4):
             t = np.linspace(0, 4*np.pi, window_size)
             if cls == 0:  # STABLE: low amplitude noise
                 sig = 800 + np.random.normal(0, 50, window_size)
