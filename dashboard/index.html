@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BioSync-AI v3.0 — Clinical Digital Twin & Edge AI Studio</title>
+  <style>
+    :root { --bg: #0b1120; --card: #131c31; --border: #23304d; --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8; --green: #22c55e; --red: #ef4444; --amber: #f59e0b; --purple: #a855f7; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); padding: 20px; }
+    header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 20px; }
+    h1 { font-size: 1.4rem; letter-spacing: -0.02em; }
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; background: #1e293b; border: 1px solid var(--border); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 18px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .label { font-size: 0.75rem; text-transform: uppercase; color: var(--muted); letter-spacing: 0.06em; margin-bottom: 6px; }
+    .val { font-size: 1.65rem; font-weight: 700; }
+    canvas { width: 100%; height: 220px; background: #070c17; border-radius: 8px; border: 1px solid var(--border); display: block; }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    button { background: #1d4ed8; color: #fff; border: none; padding: 9px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.85rem; }
+    button.danger { background: var(--red); }
+    button.purple { background: var(--purple); }
+    button.secondary { background: #334155; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 10px; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); }
+    .ok { color: var(--green); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>BioSync-AI v3.0 — Clinical Digital Twin &amp; Edge AI Telemetry Studio</h1>
+      <span style="color:var(--muted);font-size:0.85rem;">ESP32-S3 INT8 (212B) &bull; Hagen-Poiseuille Valve &bull; 2-Compartment PK Twin &bull; Vitrimer HW Interlock</span>
+    </div>
+    <span id="conn-badge" class="badge">Connecting SSE...</span>
+  </header>
+
+  <div class="grid">
+    <div class="card"><div class="label">Diagnostic State</div><div id="v-state" class="val" style="color:var(--green)">STABLE</div></div>
+    <div class="card"><div class="label">Kalman Bio-Load (ADC)</div><div id="v-bio" class="val">800</div></div>
+    <div class="card"><div class="label">Valve Angle / Flow</div><div id="v-valve" class="val">0&deg; / 0.0 uL/m</div></div>
+    <div class="card"><div class="label">PK Effect-Site Conc.</div><div id="v-pk" class="val">0.000 mg/L</div></div>
+  </div>
+
+  <div class="grid" style="grid-template-columns: 2fr 1fr;">
+    <div class="card">
+      <div class="label">Live 25Hz Equivalent Physiological Stream (Raw vs Kalman Filtered)</div>
+      <canvas id="scope" width="800" height="220"></canvas>
+      <div class="controls">
+        <button onclick="runPredictTest(900, false, false)">Inject Stable (900)</button>
+        <button onclick="runPredictTest(2300, false, false)">Inject Mild (2300)</button>
+        <button onclick="runPredictTest(3450, false, false)">Inject High Infection (3450)</button>
+        <button class="purple" onclick="runPredictTest(2200, false, true)">Pain Override</button>
+        <button class="danger" onclick="runPredictTest(3500, true, false)">Vitrimer Breach Interlock</button>
+        <button class="secondary" onclick="loadFMEA()">Run FMEA Safety Suite</button>
+      </div>
+      <pre id="api-out" style="margin-top:12px;background:#070c17;padding:10px;border-radius:8px;font-size:0.78rem;overflow-x:auto;max-height:170px;"></pre>
+    </div>
+
+    <div class="card">
+      <div class="label">FMEA &amp; Outputs Registry</div>
+      <div id="fmea-box" style="font-size:0.84rem;color:var(--muted)">Click "Run FMEA Safety Suite" to verify all 6 IEC-62304 invariants live.</div>
+      <table id="out-table"><thead><tr><th>ID</th><th>Deliverable</th><th>Size</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+
+  <script>
+    const ctx = document.getElementById('scope').getContext('2d');
+    const rawHist = [], filtHist = [];
+    function drawScope() {
+      const w = 800, h = 220;
+      ctx.clearRect(0, 0, w, h);
+      ctx.strokeStyle = '#1e293b';
+      for (let y = 40; y < h; y += 45) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+      const drawLine = (arr, col, width) => {
+        if (arr.length < 2) return;
+        ctx.strokeStyle = col; ctx.lineWidth = width; ctx.beginPath();
+        arr.forEach((v, i) => {
+          const x = (i / 120) * w;
+          const y = h - (v / 4095) * (h - 20) - 10;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+      };
+      drawLine(rawHist, '#64748b', 1.2);
+      drawLine(filtHist, '#38bdf8', 2.4);
+    }
+
+    const es = new EventSource('/api/v1/stream');
+    es.onopen = () => { document.getElementById('conn-badge').textContent = 'LIVE SSE STREAM'; };
+    es.onmessage = (ev) => {
+      const d = JSON.parse(ev.data);
+      document.getElementById('v-state').textContent = d.state + ' (' + Math.round(d.confidence * 100) + '%)';
+      document.getElementById('v-state').style.color = d.state === 'BREACH' || d.state === 'CRITICAL_FAILURE' ? 'var(--red)' : (d.state === 'STABLE' ? 'var(--green)' : 'var(--accent)');
+      document.getElementById('v-bio').textContent = d.filtered_adc + ' (Top: ' + d.top_feature + ')';
+      document.getElementById('v-valve').textContent = d.servo_angle_deg + '° / ' + d.flow_ul_min + ' uL/m';
+      document.getElementById('v-pk').textContent = d.pk_effect_mg_l.toFixed(4) + ' mg/L';
+      rawHist.push(d.raw_adc); filtHist.push(d.filtered_adc);
+      if (rawHist.length > 120) { rawHist.shift(); filtHist.shift(); }
+      drawScope();
+    };
+
+    async function runPredictTest(level, breach, pain) {
+      const win = Array.from({length: 128}, (_, i) => level + Math.sin(i * 0.2) * 35);
+      const r = await fetch('/api/v1/predict', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({window_adc: win, breach_switch: breach, pain_override: pain})
+      });
+      document.getElementById('api-out').textContent = JSON.stringify(await r.json(), null, 2);
+    }
+
+    async function loadFMEA() {
+      const r = await fetch('/api/v1/safety/fmea');
+      const d = await r.json();
+      document.getElementById('fmea-box').innerHTML = `<span class="ok">ALL ${d.tests.length} SAFETY INVARIANTS PASSED: ${d.all_passed}</span>`;
+      document.getElementById('api-out').textContent = JSON.stringify(d, null, 2);
+    }
+
+    fetch('/api/v1/outputs').then(r => r.json()).then(m => {
+      const tb = document.querySelector('#out-table tbody');
+      (m.outputs || []).slice(0, 8).forEach(o => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${o.id}</td><td>${o.path}</td><td>${o.size_bytes} B</td>`;
+        tb.appendChild(tr);
+      });
+    }).catch(() => {});
+  </script>
+</body>
+</html>

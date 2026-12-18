@@ -1,8 +1,13 @@
+import csv
+from math import pi
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-from math import pi
-import csv
-import os
+
+ROOT = Path(__file__).resolve().parent.parent
 
 def read_radar_csv(filepath):
     categories = []
@@ -20,10 +25,10 @@ def read_radar_csv(filepath):
     return categories, bio_sync, fitbit, pumps
 
 def main():
-    os.makedirs('../figures', exist_ok=True)
+    (ROOT / "figures").mkdir(parents=True, exist_ok=True)
     
     # Read data
-    categories, values_biosync, values_fitbit, values_pumps = read_radar_csv('../data/radar_comparison.csv')
+    categories, values_biosync, values_fitbit, values_pumps = read_radar_csv(ROOT / "data/radar_comparison.csv")
     N = len(categories)
 
     # Plotting
@@ -57,7 +62,8 @@ def main():
     plt.title('Multi-Dimensional Performance Comparison', size=14, y=1.1, fontweight='bold')
     plt.legend(loc='upper right', bbox_to_anchor=(1.3, 1.1))
     plt.tight_layout()
-    plt.savefig('../figures/fig5_radar_comparison.png', dpi=300)
+    plt.savefig(ROOT / "figures/fig5_radar_comparison.png", dpi=300)
+    plt.close(fig)
     print("Figure 5 generated successfully in figures/fig5_radar_comparison.png")
 
 if __name__ == '__main__':

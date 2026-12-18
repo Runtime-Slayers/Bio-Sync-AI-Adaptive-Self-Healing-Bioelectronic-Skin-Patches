@@ -1,0 +1,6 @@
+$kind: environment
+name: BioSync-AI Local Studio
+values:
+  - key: baseUrl
+    value: "http://127.0.0.1:8080"
+    enabled: true

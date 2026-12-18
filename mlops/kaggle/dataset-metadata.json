@@ -1,0 +1,6 @@
+{
+  "title": "BioSync-AI Synthetic OECT & Closed-Loop Digital Twin Dataset",
+  "id": "runtimeslayers/biosync-ai-bioelectronic-skin-patch",
+  "licenses": [{"name": "MIT"}],
+  "keywords": ["bioelectronics", "tinyml", "wearable", "digital-twin", "healthcare"]
+}

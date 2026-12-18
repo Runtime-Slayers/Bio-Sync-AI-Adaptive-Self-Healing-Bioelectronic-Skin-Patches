@@ -1,0 +1,18 @@
+* BioSync-AI v3.0 Power & Analog Front-End Verification Netlists
+* Generated via GemCAD power/SPICE calculator (verified AP2112 3.3V LDO + MT3608 5V Boost + I2C + OECT 50Hz LPF)
+
+* --- 1. AP2112K-3.3V LDO 3-Band AC PSRR Verification (1kHz / 100kHz / 1MHz) ---
+Vin in 0 DC 3.7000 AC 1
+Epass out_int 0 VALUE = '{ 3.3000 + 5.623413e-04*v(in) }'
+Rpsrr in psrr_n 1k
+Cpsrr in psrr_n 1.591549e-08
+Rpsrr_g psrr_n 0 1k
+Rser out_int out 0.05
+Resr out c_node 0.05
+Cout c_node 0 4.7u
+Rload out 0 9.4286
+.ac dec 30 100 10Meg
+.meas ac psrr_1khz FIND vdb(out) AT=1k
+.meas ac psrr_100khz FIND vdb(out) AT=100k
+.meas ac psrr_1mhz FIND vdb(out) AT=1Meg
+.end

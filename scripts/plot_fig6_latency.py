@@ -1,7 +1,12 @@
+import csv
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-import csv
-import os
+
+ROOT = Path(__file__).resolve().parent.parent
 
 def read_data(filepath):
     names, vals = [], []
@@ -14,10 +19,10 @@ def read_data(filepath):
     return names, vals
 
 def main():
-    os.makedirs('../figures', exist_ok=True)
+    (ROOT / "figures").mkdir(parents=True, exist_ok=True)
     
-    systems_lat, latency = read_data('../data/latency_comparison.csv')
-    systems_pow, power = read_data('../data/power_comparison.csv')
+    systems_lat, latency = read_data(ROOT / "data/latency_comparison.csv")
+    systems_pow, power = read_data(ROOT / "data/power_comparison.csv")
 
     # Plotting
     fig, axs = plt.subplots(1, 2, figsize=(14, 6))
@@ -44,7 +49,8 @@ def main():
     axs[1].set_title('(b) Relative Power Consumption (W)', fontweight='bold')
 
     plt.tight_layout()
-    plt.savefig('../figures/fig6_latency_power.png', dpi=300)
+    plt.savefig(ROOT / "figures/fig6_latency_power.png", dpi=300)
+    plt.close(fig)
     print("Figure 6 generated successfully in figures/fig6_latency_power.png")
 
 if __name__ == '__main__':

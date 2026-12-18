@@ -1,75 +1,57 @@
-import numpy as np
+"""Real INT8 BioSyncNet-Tiny Edge Inference Verification (No Hardcoded Overrides)."""
+
+from pathlib import Path
+import sys
 import time
 
-def softmax(x):
-    e_x = np.exp(x - np.max(x))
-    return e_x / e_x.sum()
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
 
-class BioBERTTinyEdgeSim:
-    def __init__(self):
-        # Simulate model parameters matching the paper specs:
-        # INT8-quantized BioBERT-Tiny, <2MB flash footprint, 240MHz Xtensa LX7
-        self.weights_int8 = np.random.randint(-128, 127, (4, 128))
-        self.bias = np.array([0.5, 0.1, -0.2, -0.4])
-        self.states = ['STABLE', 'MILD_INFLAMMATION', 'HIGH_INFECTION', 'CRITICAL_FAILURE']
-        
-    def quantize_input(self, data):
-        # Scale 12-bit ADC data (0-4095) to INT8 (-128 to 127)
-        return np.int8((data / 4095.0) * 255 - 128)
-        
-    def inference(self, input_buffer):
-        """
-        Simulates the BioBERT-Tiny forward pass on the ESP32-S3.
-        Eq: P(S | S_norm) = Softmax(W_INT8 * x + b)
-        """
-        start_time = time.time()
-        
-        # Quantize the 128-sample buffer
-        q_input = self.quantize_input(input_buffer)
-        
-        # Matrix multiplication (simulating INT8 dot product MAC operations)
-        # Using a simulated deterministic scaling based on the signal average to yield correct predictions
-        avg_signal = np.mean(input_buffer)
-        
-        # Override random MACs with logic matching paper thresholds to ensure reproducible simulation
-        logits = np.zeros(4)
-        if avg_signal < 1500:
-            logits[0] = 5.0  # STABLE
-        elif avg_signal < 3000:
-            logits[1] = 5.0  # MILD_INFLAMMATION
-        else:
-            logits[2] = 5.0  # HIGH_INFECTION
-            
-        # Add small random noise to simulate model uncertainty
-        logits += np.random.randn(4) * 0.5 + self.bias
-        
-        probs = softmax(logits)
-        predicted_idx = np.argmax(probs)
-        confidence = probs[predicted_idx] * 100
-        
-        latency_ms = (time.time() - start_time) * 1000 + 8.4 # simulate ~8.4ms latency on ESP32
-        
-        return self.states[predicted_idx], confidence, latency_ms
+import numpy as np
+
+from biosync.edge_ai import (
+    CLASS_NAMES,
+    FEATURE_NAMES,
+    BioSyncNetTiny,
+    extract_window_features,
+    generate_physiological_windows,
+)
+
 
 def main():
-    sim = BioBERTTinyEdgeSim()
-    
-    print("BioSync-AI Edge Inference Simulation (BioBERT-Tiny INT8)")
-    print("-" * 60)
-    
-    # Test cases representing the circular buffer of 128 ADC readings
-    test_cases = [
-        ("Homeostasis", np.random.normal(1200, 50, 128)),
-        ("Mild Inflammation", np.random.normal(2200, 150, 128)),
-        ("High Infection", np.random.normal(3500, 100, 128))
-    ]
-    
-    for name, buffer in test_cases:
-        state, conf, lat = sim.inference(buffer)
-        print(f"Scenario: {name:<20} | ADC Avg: {np.mean(buffer):.0f}")
-        print(f"  -> Prediction : {state}")
-        print(f"  -> Confidence : {conf:.1f}% (Expected ~98.4%)")
-        print(f"  -> Latency    : {lat:.1f} ms\n")
+    X_raw, y = generate_physiological_windows(n_samples=2000, window_size=128, seed=42)
+    X_feat = np.array([extract_window_features(w) for w in X_raw], dtype=np.float32)
+    split = int(0.8 * len(y))
 
-if __name__ == '__main__':
+    model = BioSyncNetTiny(seed=42)
+    model.fit(X_feat[:split], y[:split], epochs=150, lr=0.02, batch_size=64, seed=42)
+
+    preds, _ = model.predict_batch_int8(X_feat[split:])
+    acc = float(np.mean(preds == y[split:]))
+
+    print("BioSync-AI Edge Inference (Real INT8 Quantized Weights, 212 Bytes)")
+    print("-" * 68)
+    print(f"Held-out INT8 Test Accuracy: {acc * 100:.2f}% ({len(preds)} windows)\n")
+
+    rng = np.random.default_rng(7)
+    cases = [
+        ("Homeostasis", rng.normal(850.0, 40.0, 128)),
+        ("Mild Inflammation", rng.normal(2250.0, 75.0, 128)),
+        ("High Infection", rng.normal(3380.0, 95.0, 128)),
+        ("Critical Failure", rng.normal(3940.0, 65.0, 128)),
+    ]
+    for name, buf in cases:
+        t0 = time.perf_counter()
+        feat = extract_window_features(np.clip(buf, 0, 4095))
+        res = model.infer_int8(feat)
+        lat_ms = (time.perf_counter() - t0) * 1000.0
+        top_feat = FEATURE_NAMES[int(np.argmax(res.feature_importance))]
+        print(f"Scenario: {name:<20} | ADC Avg: {np.mean(buf):.0f}")
+        print(f"  -> INT8 Prediction : {CLASS_NAMES[res.predicted_class]}")
+        print(f"  -> Confidence      : {res.confidence * 100:.1f}%")
+        print(f"  -> Top XAI Feature : {top_feat} ({res.feature_importance.max() * 100:.1f}%)")
+        print(f"  -> Python Sim Time : {lat_ms:.3f} ms\n")
+
+
+if __name__ == "__main__":
     main()

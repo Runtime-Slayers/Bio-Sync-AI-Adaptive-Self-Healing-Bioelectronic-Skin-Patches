@@ -1,0 +1,102 @@
+{
+  "bom_1k_total_usd": 16.83,
+  "bom_items": [
+    {
+      "ref": "U1",
+      "component": "ESP32-S3-WROOM-1-N8",
+      "unit_usd": 3.5
+    },
+    {
+      "ref": "U2",
+      "component": "SSD1306 128x64 OLED",
+      "unit_usd": 1.2
+    },
+    {
+      "ref": "U3",
+      "component": "MCP6001 AFE Op-Amp + Passives",
+      "unit_usd": 0.38
+    },
+    {
+      "ref": "U4",
+      "component": "AP2112K-3.3 LDO + MT3608 Boost",
+      "unit_usd": 0.45
+    },
+    {
+      "ref": "M1",
+      "component": "SG90 Micro-Servo Actuator",
+      "unit_usd": 0.8
+    },
+    {
+      "ref": "D1-D16",
+      "component": "WS2812B 16-LED Ring",
+      "unit_usd": 0.6
+    },
+    {
+      "ref": "BZ1+SW",
+      "component": "Piezo Buzzer + Switches",
+      "unit_usd": 0.25
+    },
+    {
+      "ref": "BAT1",
+      "component": "LiPo 3.7V 200mAh Pouch",
+      "unit_usd": 0.75
+    },
+    {
+      "ref": "SUB1",
+      "component": "Vitrimer Self-Healing Substrate",
+      "unit_usd": 2.0
+    },
+    {
+      "ref": "OECT1",
+      "component": "OECT 4x4 Biosensor Array",
+      "unit_usd": 3.0
+    },
+    {
+      "ref": "VALVE1",
+      "component": "Microfluidic Reservoir & Pinch Valve",
+      "unit_usd": 2.0
+    },
+    {
+      "ref": "PCB+ENC",
+      "component": "4-Layer Flex PCB + Medical Shell",
+      "unit_usd": 1.9
+    }
+  ],
+  "volume_tiers": [
+    {
+      "volume": "1K",
+      "bom_usd": 16.83,
+      "mfg_overhead_usd": 3.37,
+      "cogs_usd": 20.2,
+      "target_retail_usd": 50.49
+    },
+    {
+      "volume": "10K",
+      "bom_usd": 12.12,
+      "mfg_overhead_usd": 2.42,
+      "cogs_usd": 14.54,
+      "target_retail_usd": 36.35
+    },
+    {
+      "volume": "100K",
+      "bom_usd": 8.08,
+      "mfg_overhead_usd": 1.62,
+      "cogs_usd": 9.69,
+      "target_retail_usd": 24.24
+    },
+    {
+      "volume": "1M",
+      "bom_usd": 5.05,
+      "mfg_overhead_usd": 1.01,
+      "cogs_usd": 6.06,
+      "target_retail_usd": 15.15
+    },
+    {
+      "volume": "10M",
+      "bom_usd": 3.7,
+      "mfg_overhead_usd": 0.74,
+      "cogs_usd": 4.44,
+      "target_retail_usd": 11.11
+    }
+  ]
+}

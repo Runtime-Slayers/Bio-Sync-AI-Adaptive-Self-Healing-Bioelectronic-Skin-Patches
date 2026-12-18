@@ -1,0 +1,12 @@
+* BioSync-AI v3.0 OECT Analog Front-End 50 Hz Anti-Aliasing Low-Pass Filter + I2C Bus
+* Placed AFTER MCP6001 Unity-Gain Buffer (Z_in > 10 MOhm, DC droop < 10 mV, fc = 50.05 Hz)
+Vin in 0 DC 1.65 AC 1
+Rser in n1 10000
+Vshort n1 out DC 0
+Resr out cap_n 0.1
+Cfilt cap_n 0 0.318u
+Rload_adc out 0 10Meg
+.ac dec 40 1 1Meg
+.meas ac peak_db MAX vdb(out)
+.meas ac f_3db WHEN vdb(out)=-3 FALL=1
+.end

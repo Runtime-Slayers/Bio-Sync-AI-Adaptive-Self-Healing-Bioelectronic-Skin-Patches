@@ -1,0 +1,14 @@
+{
+  "model_id": "Runtime-Slayers/biosyncnet-tiny-int8",
+  "framework": "numpy-custom-int8",
+  "target_hardware": "ESP32-S3 Xtensa LX7 @ 240MHz",
+  "input_features": ["Mean", "Std", "Range", "Slope", "RMS", "ZCR_Mean", "Min", "Max"],
+  "output_classes": ["STABLE", "MILD_INFLAMMATION", "HIGH_INFECTION", "CRITICAL_FAILURE"],
+  "parameter_count": 212,
+  "quantization": "symmetric-int8",
+  "artifacts": [
+    "outputs/models/biosyncnet_tiny_weights.json",
+    "firmware/v3_predictive_ai/biosync_weights.h",
+    "mlops/huggingface/README.md"
+  ]
+}

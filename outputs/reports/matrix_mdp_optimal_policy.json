@@ -1,0 +1,14 @@
+{
+  "optimal_dosing_angles_deg": {
+    "STABLE": 0,
+    "MILD_INFLAMMATION": 40,
+    "HIGH_INFECTION": 100,
+    "CRITICAL_FAILURE": 160
+  },
+  "converged_state_values": {
+    "STABLE": 119.6192,
+    "MILD_INFLAMMATION": 107.9217,
+    "HIGH_INFECTION": 93.9368,
+    "CRITICAL_FAILURE": 76.2236
+  }
+}

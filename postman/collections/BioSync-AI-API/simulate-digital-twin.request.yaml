@@ -1,0 +1,23 @@
+$kind: http-request
+name: Run Closed-Loop Digital Twin
+method: POST
+url: "{{baseUrl}}/api/v1/twin/simulate"
+order: 3000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "duration_s": 30.0,
+      "scenario": "deterioration_recovery"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Digital Twin summary returned", function () {
+        pm.response.to.have.status(200);
+        const j = pm.response.json();
+        pm.expect(j.summary.max_reynolds_laminar).to.be.below(1.0);
+      });

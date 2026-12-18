@@ -1,0 +1,21 @@
+{
+  "n_samples": 500,
+  "mard_pct": 5.75,
+  "mae_mg_dl": 11.37,
+  "rmse_mg_dl": 15.57,
+  "zone_counts": {
+    "A": 496,
+    "B": 3,
+    "C": 0,
+    "D": 1,
+    "E": 0
+  },
+  "zone_pct": {
+    "A": 99.2,
+    "B": 0.6,
+    "C": 0.0,
+    "D": 0.2,
+    "E": 0.0
+  },
+  "clinically_safe_ab_pct": 99.8
+}

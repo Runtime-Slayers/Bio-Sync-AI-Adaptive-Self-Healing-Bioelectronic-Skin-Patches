@@ -1,0 +1,357 @@
+{
+  "project": "BioSync-AI v3.0",
+  "total_outputs": 50,
+  "all_verified": true,
+  "outputs": [
+    {
+      "id": "AI-01",
+      "path": "outputs/models/biosyncnet_tiny_weights.json",
+      "description": "Quantized INT8 BioSyncNet-Tiny weights (212 params)",
+      "exists": true,
+      "size_bytes": 2549
+    },
+    {
+      "id": "AI-02",
+      "path": "firmware/v3_predictive_ai/biosync_weights.h",
+      "description": "C++ INT8 header for ESP32-S3 firmware",
+      "exists": true,
+      "size_bytes": 1813
+    },
+    {
+      "id": "AI-03",
+      "path": "outputs/reports/edge_ai_training_history.csv",
+      "description": "180-epoch neural training loss/accuracy log",
+      "exists": true,
+      "size_bytes": 3635
+    },
+    {
+      "id": "AI-04",
+      "path": "outputs/reports/edge_ai_confusion_matrix.csv",
+      "description": "INT8 confusion matrix and per-class F1 scores",
+      "exists": true,
+      "size_bytes": 263
+    },
+    {
+      "id": "AI-05",
+      "path": "outputs/reports/edge_ai_xai_shap_summary.csv",
+      "description": "On-device SHAP feature attribution by state",
+      "exists": true,
+      "size_bytes": 333
+    },
+    {
+      "id": "AI-06",
+      "path": "outputs/reports/matrix_hpc_pca_rf_svm_benchmark.json",
+      "description": "1024-channel FFT + PCA + RF + SVM benchmark",
+      "exists": true,
+      "size_bytes": 173
+    },
+    {
+      "id": "AI-07",
+      "path": "outputs/reports/matrix_mdp_optimal_policy.json",
+      "description": "Markov Decision Process optimal dosing policy",
+      "exists": true,
+      "size_bytes": 298
+    },
+    {
+      "id": "AI-08",
+      "path": "outputs/figures/fig_edge_ai_training_and_cm.png",
+      "description": "Training curve & INT8 confusion matrix plot",
+      "exists": true,
+      "size_bytes": 302402
+    },
+    {
+      "id": "AI-09",
+      "path": "outputs/figures/fig_xai_shap_attribution.png",
+      "description": "Explainable AI SHAP attribution bar chart",
+      "exists": true,
+      "size_bytes": 81841
+    },
+    {
+      "id": "AI-10",
+      "path": "outputs/figures/fig_matrix_pca_mdp.png",
+      "description": "1024-ch PCA scatter & RF feature importance",
+      "exists": true,
+      "size_bytes": 134226
+    },
+    {
+      "id": "DT-01",
+      "path": "outputs/data/digital_twin_closed_loop.csv",
+      "description": "1,625-step 25Hz closed-loop Digital Twin log",
+      "exists": true,
+      "size_bytes": 152178
+    },
+    {
+      "id": "DT-02",
+      "path": "outputs/reports/digital_twin_summary.json",
+      "description": "Digital Twin verification summary metrics",
+      "exists": true,
+      "size_bytes": 264
+    },
+    {
+      "id": "DT-03",
+      "path": "outputs/data/hagen_poiseuille_flow_profile.csv",
+      "description": "Microfluidic flow rate (uL/min) & Reynolds table",
+      "exists": true,
+      "size_bytes": 10402
+    },
+    {
+      "id": "DT-04",
+      "path": "outputs/data/oect_nernstian_calibration.csv",
+      "description": "OECT Nernstian analyte-to-ADC calibration",
+      "exists": true,
+      "size_bytes": 2828
+    },
+    {
+      "id": "DT-05",
+      "path": "outputs/data/vitrimer_strain_rupture_curve.csv",
+      "description": "Vitrimer strain-resistance & breach threshold",
+      "exists": true,
+      "size_bytes": 3455
+    },
+    {
+      "id": "DT-06",
+      "path": "outputs/data/kalman_denoising_benchmark.csv",
+      "description": "Kalman adaptive motion-artifact suppression log",
+      "exists": true,
+      "size_bytes": 8801
+    },
+    {
+      "id": "DT-07",
+      "path": "outputs/figures/fig_digital_twin_trajectory.png",
+      "description": "Closed-loop biosignal, valve, PK & early warning",
+      "exists": true,
+      "size_bytes": 338327
+    },
+    {
+      "id": "DT-08",
+      "path": "outputs/figures/fig_microfluidic_flow_reynolds.png",
+      "description": "Hagen-Poiseuille flow & laminar Re < 1 plot",
+      "exists": true,
+      "size_bytes": 133180
+    },
+    {
+      "id": "DT-09",
+      "path": "outputs/figures/fig_oect_vitrimer_physics.png",
+      "description": "OECT transduction & vitrimer rupture curves",
+      "exists": true,
+      "size_bytes": 157906
+    },
+    {
+      "id": "DT-10",
+      "path": "outputs/figures/fig_kalman_snr_comparison.png",
+      "description": "Kalman spike attenuation visualization",
+      "exists": true,
+      "size_bytes": 214107
+    },
+    {
+      "id": "FL-01",
+      "path": "outputs/data/federated_fedavg_rounds.csv",
+      "description": "20-round FedAvg global convergence table",
+      "exists": true,
+      "size_bytes": 581
+    },
+    {
+      "id": "FL-02",
+      "path": "outputs/data/federated_dp_privacy_utility.csv",
+      "description": "Differential privacy epsilon-utility sweep",
+      "exists": true,
+      "size_bytes": 162
+    },
+    {
+      "id": "FL-03",
+      "path": "outputs/reports/federated_learning_report.json",
+      "description": "Federated learning + DP summary report",
+      "exists": true,
+      "size_bytes": 3964
+    },
+    {
+      "id": "FL-04",
+      "path": "outputs/figures/fig_federated_dp_convergence.png",
+      "description": "FedAvg convergence & DP tradeoff plot",
+      "exists": true,
+      "size_bytes": 173980
+    },
+    {
+      "id": "CL-01",
+      "path": "outputs/data/clarke_error_grid_samples.csv",
+      "description": "500-sample ISF vs reference glucose pairs",
+      "exists": true,
+      "size_bytes": 7267
+    },
+    {
+      "id": "CL-02",
+      "path": "outputs/reports/clarke_mard_validation.json",
+      "description": "Clarke Zone A-E & MARD validation metrics",
+      "exists": true,
+      "size_bytes": 297
+    },
+    {
+      "id": "CL-03",
+      "path": "outputs/figures/fig_clarke_error_grid.png",
+      "description": "Clarke Error Grid clinical safety scatter",
+      "exists": true,
+      "size_bytes": 302411
+    },
+    {
+      "id": "CL-04",
+      "path": "outputs/reports/power_battery_endurance.json",
+      "description": "LiPo 200mAh power & duty-cycle runtime budget",
+      "exists": true,
+      "size_bytes": 902
+    },
+    {
+      "id": "CL-05",
+      "path": "outputs/reports/bom_lmic_cost_analysis.json",
+      "description": "1K-10M unit BOM, COGS & LMIC pricing",
+      "exists": true,
+      "size_bytes": 2078
+    },
+    {
+      "id": "CL-06",
+      "path": "outputs/figures/fig_cost_and_power_budget.png",
+      "description": "Cost scaling & power consumption chart",
+      "exists": true,
+      "size_bytes": 107044
+    },
+    {
+      "id": "CL-07",
+      "path": "outputs/compliance/fmea_fault_injection_results.json",
+      "description": "6 automated FMEA safety invariant checks",
+      "exists": true,
+      "size_bytes": 1196
+    },
+    {
+      "id": "CL-08",
+      "path": "outputs/compliance/iso14971_iec62304_fmea_matrix.csv",
+      "description": "ISO 14971 / IEC 62304 FMEA risk matrix",
+      "exists": true,
+      "size_bytes": 788
+    },
+    {
+      "id": "CAD-01",
+      "path": "cad/models/biosync_patch_v3.step",
+      "description": "ISO-10303 B-Rep 19-solid CAD assembly",
+      "exists": true,
+      "size_bytes": 802304
+    },
+    {
+      "id": "CAD-02",
+      "path": "cad/models/biosync_patch_v3.stl",
+      "description": "3D-printable STL assembly mesh",
+      "exists": true,
+      "size_bytes": 1708384
+    },
+    {
+      "id": "CAD-03",
+      "path": "cad/models/biosync_patch_v3.glb",
+      "description": "Interactive WebGL/glTF 3D prototype",
+      "exists": true,
+      "size_bytes": 451228
+    },
+    {
+      "id": "CAD-04",
+      "path": "cad/models/biosync_patch_v3.blend",
+      "description": "Blender Cycles studio 3D scene",
+      "exists": true,
+      "size_bytes": 557734
+    },
+    {
+      "id": "CAD-05",
+      "path": "cad/models/biosync_patch_v3.svg",
+      "description": "Vector CAD engineering drawing",
+      "exists": true,
+      "size_bytes": 44964
+    },
+    {
+      "id": "CAD-06",
+      "path": "cad/renders/biosync_hero.png",
+      "description": "Cycles photorealistic studio hero render",
+      "exists": true,
+      "size_bytes": 1994852
+    },
+    {
+      "id": "CAD-07",
+      "path": "cad/renders/biosync_exploded.png",
+      "description": "Exploded 19-part internal architecture render",
+      "exists": true,
+      "size_bytes": 1835531
+    },
+    {
+      "id": "CAD-08",
+      "path": "cad/renders/biosync_cutaway.png",
+      "description": "Quarter-section cutaway render",
+      "exists": true,
+      "size_bytes": 2054488
+    },
+    {
+      "id": "CAD-09",
+      "path": "cad/CAD_DESIGN_REPORT.json",
+      "description": "B-Rep metrology, interference & ECAD sizing report",
+      "exists": true,
+      "size_bytes": 1385
+    },
+    {
+      "id": "CAD-10",
+      "path": "cad/ecad/biosync_boost_5v.cir",
+      "description": "MT3608 5V boost converter SPICE netlist",
+      "exists": true,
+      "size_bytes": 574
+    },
+    {
+      "id": "CAD-11",
+      "path": "cad/ecad/biosync_ldo_3v3.cir",
+      "description": "AP2112K 3.3V LDO 3-band PSRR SPICE netlist",
+      "exists": true,
+      "size_bytes": 640
+    },
+    {
+      "id": "CAD-12",
+      "path": "cad/ecad/biosync_oect_afe_lpf.cir",
+      "description": "OECT 50Hz buffered anti-aliasing LPF netlist",
+      "exists": true,
+      "size_bytes": 389
+    },
+    {
+      "id": "SW-01",
+      "path": "firmware/v3_predictive_ai/sketch.ino",
+      "description": "Rectified v3.0 ESP32-S3 Predictive Edge AI firmware",
+      "exists": true,
+      "size_bytes": 19000
+    },
+    {
+      "id": "SW-02",
+      "path": "diagram.json",
+      "description": "Validated Wokwi ESP32-S3 hardware schematic",
+      "exists": true,
+      "size_bytes": 2892
+    },
+    {
+      "id": "SW-03",
+      "path": "docs/openapi.yaml",
+      "description": "OpenAPI 3.1 Clinical Telemetry & Twin API spec",
+      "exists": true,
+      "size_bytes": 2718
+    },
+    {
+      "id": "SW-04",
+      "path": "postman/collections/BioSync-AI-API/.resources/definition.yaml",
+      "description": "Postman v3 Git-native API collection",
+      "exists": true,
+      "size_bytes": 331
+    },
+    {
+      "id": "SW-05",
+      "path": "mlops/huggingface/model_card_bundle.json",
+      "description": "Hugging Face Model Card & INT8 artifact config",
+      "exists": true,
+      "size_bytes": 545
+    },
+    {
+      "id": "SW-06",
+      "path": "mlops/kaggle/biosync_benchmark_kernel.py",
+      "description": "Kaggle reproducible evaluation kernel",
+      "exists": true,
+      "size_bytes": 430
+    }
+  ]
+}

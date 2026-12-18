@@ -1,0 +1,7 @@
+id,failure_mode,potential_effect,severity,occurrence,detection,rpn,mitigation
+FM-01,Vitrimer Substrate Rupture,Uncontrolled leak / detachment,9,2,1,18,Hardware GPIO7 ISR forces valve 0 deg in <2us
+FM-02,Software Hang / Watchdog Timeout,Stuck open valve,9,2,2,36,ESP32-S3 100ms HW WDT resets MCU to 0 deg safe state
+FM-03,Rapid Dose-Stacking Command,Drug toxicity bolus,8,3,2,48,Biological-Patience 40ms refractory + 500 deg/s slew cap
+FM-04,Motion Artifact Spike on OECT,False positive dosing,6,5,2,60,1D Kalman denoising + 128-sample windowed NN
+FM-05,Boost Converter Over-Ripple,Servo jitter / ADC noise,5,3,3,45,MT3608 L=2.2uH (RHPZ=150kHz) + AP2112K LDO 65dB PSRR
+FM-06,Reservoir Depletion,Under-delivery during crisis,7,3,2,42,Cumulative mg twin tracker + OLED/LED empty lock

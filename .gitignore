@@ -1,0 +1,17 @@
+# macOS & OS artifacts
+.DS_Store
+Icon?
+Icon*
+._*
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Local CAD scratch / temporary staged HF folder
+outputs/models/hf_staged/
+*.tmp

@@ -1,0 +1,183 @@
+{
+  "default_run": {
+    "epsilon": 0.5,
+    "n_clients": 10,
+    "n_rounds": 20,
+    "final_fp32_accuracy": 0.9792,
+    "final_int8_accuracy": 0.9792,
+    "rounds": [
+      {
+        "round": 1,
+        "epsilon": 0.5,
+        "fp32_accuracy": 0.6479,
+        "int8_accuracy": 0.6404,
+        "noise_sigma": 0.08
+      },
+      {
+        "round": 2,
+        "epsilon": 0.5,
+        "fp32_accuracy": 0.7512,
+        "int8_accuracy": 0.7525,
+        "noise_sigma": 0.08
+      },
+      {
+        "round": 3,
+        "epsilon": 0.5,
+        "fp32_accuracy": 0.7642,
+        "int8_accuracy": 0.77,
+        "noise_sigma": 0.08
+      },
+      {
+        "round": 4,
+        "epsilon": 0.5,
+        "fp32_accuracy": 0.8792,
+        "int8_accuracy": 0.8846,
+        "noise_sigma": 0.08
+      },
+      {
+        "round": 5,
+        "epsilon": 0.5,
+        "fp32_accuracy": 0.9008,
+        "int8_accuracy": 0.8796,
+        "noise_sigma": 0.08
+      },
+      {
+        "round": 6,
+        "epsilon": 0.5,
+        "fp32_accuracy": 0.9042,
+        "int8_accuracy": 0.8892,
+        "noise_sigma": 0.08
+      },
+      {
+        "round": 7,
+        "epsilon": 0.5,
+        "fp32_accuracy": 0.9275,
+        "int8_accuracy": 0.9179,
+        "noise_sigma": 0.08
+      },
+      {
+        "round": 8,
+        "epsilon": 0.5,
+        "fp32_accuracy": 0.9367,
+        "int8_accuracy": 0.9283,
+        "noise_sigma": 0.08
+      },
+      {
+        "round": 9,
+        "epsilon": 0.5,
+        "fp32_accuracy": 0.975,
+        "int8_accuracy": 0.9742,
+        "noise_sigma": 0.08
+      },
+      {
+        "round": 10,
+        "epsilon": 0.5,
+        "fp32_accuracy": 0.9771,
+        "int8_accuracy": 0.9771,
+        "noise_sigma": 0.08
+      },
+      {
+        "round": 11,
+        "epsilon": 0.5,
+        "fp32_accuracy": 0.9754,
+        "int8_accuracy": 0.9754,
+        "noise_sigma": 0.08
+      },
+      {
+        "round": 12,
+        "epsilon": 0.5,
+        "fp32_accuracy": 0.9633,
+        "int8_accuracy": 0.9613,
+        "noise_sigma": 0.08
+      },
+      {
+        "round": 13,
+        "epsilon": 0.5,
+        "fp32_accuracy": 0.9746,
+        "int8_accuracy": 0.9758,
+        "noise_sigma": 0.08
+      },
+      {
+        "round": 14,
+        "epsilon": 0.5,
+        "fp32_accuracy": 0.9758,
+        "int8_accuracy": 0.9779,
+        "noise_sigma": 0.08
+      },
+      {
+        "round": 15,
+        "epsilon": 0.5,
+        "fp32_accuracy": 0.9754,
+        "int8_accuracy": 0.9771,
+        "noise_sigma": 0.08
+      },
+      {
+        "round": 16,
+        "epsilon": 0.5,
+        "fp32_accuracy": 0.9788,
+        "int8_accuracy": 0.9788,
+        "noise_sigma": 0.08
+      },
+      {
+        "round": 17,
+        "epsilon": 0.5,
+        "fp32_accuracy": 0.975,
+        "int8_accuracy": 0.9738,
+        "noise_sigma": 0.08
+      },
+      {
+        "round": 18,
+        "epsilon": 0.5,
+        "fp32_accuracy": 0.9717,
+        "int8_accuracy": 0.9692,
+        "noise_sigma": 0.08
+      },
+      {
+        "round": 19,
+        "epsilon": 0.5,
+        "fp32_accuracy": 0.975,
+        "int8_accuracy": 0.9738,
+        "noise_sigma": 0.08
+      },
+      {
+        "round": 20,
+        "epsilon": 0.5,
+        "fp32_accuracy": 0.9792,
+        "int8_accuracy": 0.9792,
+        "noise_sigma": 0.08
+      }
+    ]
+  },
+  "privacy_utility_sweep": [
+    {
+      "epsilon": 0.1,
+      "final_fp32_accuracy": 0.9688,
+      "final_int8_accuracy": 0.9675
+    },
+    {
+      "epsilon": 0.25,
+      "final_fp32_accuracy": 0.9762,
+      "final_int8_accuracy": 0.9754
+    },
+    {
+      "epsilon": 0.5,
+      "final_fp32_accuracy": 0.9792,
+      "final_int8_accuracy": 0.9792
+    },
+    {
+      "epsilon": 1.0,
+      "final_fp32_accuracy": 0.9804,
+      "final_int8_accuracy": 0.98
+    },
+    {
+      "epsilon": 2.0,
+      "final_fp32_accuracy": 0.9812,
+      "final_int8_accuracy": 0.9796
+    },
+    {
+      "epsilon": 5.0,
+      "final_fp32_accuracy": 0.9812,
+      "final_int8_accuracy": 0.9821
+    }
+  ]
+}

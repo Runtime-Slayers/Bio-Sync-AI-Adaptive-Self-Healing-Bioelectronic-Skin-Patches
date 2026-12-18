@@ -1,99 +1,83 @@
-# BioSync-AI: Agentic AI-Driven Autonomous Bioelectronic Wearable Patch
+# BioSync-AI v3.0: Predictive Edge AI Self-Healing Bioelectronic Wearable Patch
 
-**BioSync-AI** is a proof-of-concept bioelectronic wearable patch for real-time therapeutic intervention and predictive health management. This repository contains the code and data necessary to reproduce the hardware-in-the-loop simulation, diagnostic logic, and performance evaluations presented in our paper.
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Hardware: ESP32-S3](https://img.shields.io/badge/Hardware-ESP32--S3%20240MHz-green.svg)](firmware/v3_predictive_ai/sketch.ino)
+[![TinyML: 212 Bytes INT8](https://img.shields.io/badge/Edge%20AI-212B%20INT8-orange.svg)](src/biosync/edge_ai.py)
+[![CAD: OpenCASCADE Verified](https://img.shields.io/badge/CAD-19--Part%20STEP%200%20Overlaps-teal.svg)](cad/models/biosync_patch_v3.step)
 
-## Overview
+**BioSync-AI v3.0** is an autonomous closed-loop bioelectronic wearable patch platform integrating **212-byte INT8 Edge AI**, **1,024-channel BioSync-Matrix (FFT + PCA + RF + MDP)**, a **2-compartment Pharmacokinetic Digital Twin**, an **IEC-62304 / ISO-14971 hardware-interlocked vitrimer safety architecture**, a **19-solid parametric 3D CAD/ECAD prototype**, a **live Clinical Digital Twin Web Studio**, and **50 verified engineering outputs**.
 
-Most commercial wearable devices perform continuous physiological monitoring and generate alerts when predefined thresholds are exceeded, but do not provide autonomous therapeutic actuation. BioSync-AI introduces a paradigm shift by performing autonomous drug delivery with edge-deployed artificial intelligence for real-time closed-loop control. 
+---
 
-This repository is structured for professional reproducibility and provides:
-- The complete ESP32-S3 firmware (`sketch.ino`) featuring an on-device LangGraph agent dispatcher.
-- The raw pre-generated **datasets** (`data/`) utilized for all performance evaluation metrics and synthetic biosignal graphs depicted in the manuscript.
-- Python plotting scripts (`scripts/plot_fig*.py`) that read the datasets to transparently reproduce the figures in the paper.
-- Simulation scripts validating the **BioBERT-Tiny INT8 Inference Engine**, **Hagen-Poiseuille Flow Dynamics**, and **Federated Learning** frameworks.
+## Hardware Prototype (Parametric CAD & Blender Cycles Studio)
 
-## Repository Structure
+| Studio Hero (`62 × 44 × 14.2 mm`) | Exploded 19-Part Stack | Quarter Internal Cutaway |
+| :---: | :---: | :---: |
+| ![Hero](cad/renders/biosync_hero.png) | ![Exploded](cad/renders/biosync_exploded.png) | ![Cutaway](cad/renders/biosync_cutaway.png) |
 
+- **3D CAD Assets:** [`cad/models/biosync_patch_v3.step`](cad/models/biosync_patch_v3.step), `.stl`, `.glb`, `.blend`, `.svg` — verified watertight/valid B-Rep with **0 colliding pairs** and **1 connected mechanical component** (`cad/CAD_DESIGN_REPORT.json`).
+- **ECAD Power & AFE Sizing:** AP2112K-3.3V LDO (`65 dB` PSRR @ 1 kHz, `31.3 °C` thermal margin), MT3608 5V Boost (`L = 2.2 uH`, `RHPZ = 150.0 kHz`, `48.85 mVpp` ripple), I2C 400 kHz OLED (`238.9 ns` rise time), and MCP6001-buffered 50 Hz OECT anti-aliasing LPF (`cad/ecad/*.cir`).
+
+---
+
+## Major Defects Audited & Rectified in v3.0
+
+1. **Bit-Exact INT8 Neural Engine (`src/biosync/edge_ai.py` & `firmware/v3_predictive_ai/biosync_weights.h`)**: Replaced placeholder/override logic with a real trained `8 -> 16 -> 4` (212 INT8 bytes) network exported directly to C++, with fixed mean-centered Zero-Crossing Rate (`v - mean`) and unclipped slope scaling.
+2. **Fail-Closed Breach Priority (`sketch.ino`)**: Hardware breach ISR (`GPIO 7`) now unconditionally bypasses the 40 ms `Biological-Patience` refractory gate and commands `0°` immediately.
+3. **Laminar Hagen-Poiseuille Microfluidics (`src/biosync/digital_twin.py`)**: Calibrated orifice geometry ($A_{\max} = 0.012\text{ mm}^2$, $L = 30\text{ mm}$, $\Delta P = 2.0\text{ kPa}$) to ensure true laminar transdermal delivery ($Q_{\max} = 9.17\ \mu\text{L/min}$, $\text{Re}_{\max} = 0.63 < 1.0$).
+4. **OLED Telemetry & Safe GPIOs**: Fixed Celsius inverse scaling (`35 + tF/4095 * 7`), eliminated oscilloscope `x=127` wraparound, pre-seeded boot buffers, and moved legacy tank firmware off ESP32-S3 SPI-flash pins.
+
+---
+
+## Repository Architecture
+
+```text
+├── sketch.ino / diagram.json           # Rectified v3.0 Wokwi ESP32-S3 simulation
+├── biosync_weights.h                   # Auto-generated 212-byte INT8 C++ weights
+├── firmware/
+│   ├── v3_predictive_ai/               # Production v3.0 firmware + weights header
+│   └── v1_hackathon/                   # Rectified legacy v1.0 & tank-mode sketches
+├── src/biosync/                        # Core Python engineering package
+│   ├── edge_ai.py                      # BioSyncNetTiny (INT8) + BioSyncMatrixEngine (FFT/PCA/RF/MDP)
+│   ├── digital_twin.py                 # OECT, Vitrimer, Microfluidics, Kalman, 2-Comp PK/PD, FMEA
+│   ├── federated.py                    # FedAvg + (epsilon, delta)-Differential Privacy
+│   ├── clinical_metrics.py             # Clarke Error Grid, MARD, Power Endurance, LMIC BOM
+│   └── pipeline.py                     # Unified 50-output generator + manifest verifier
+├── cad/                                # Build123d scripts, STEP/STL/GLB/BLEND, Cycles renders, SPICE .cir
+├── backend/                            # Zero-dep HTTP/SSE server + optional FastAPI ASGI adapter
+├── dashboard/index.html                # Interactive Clinical Digital Twin & Edge AI Studio
+├── postman/                            # Git-native Postman v3 API collection & environment
+├── mlops/                              # Hugging Face model card/exporter & Kaggle benchmark kernel
+├── study_pdfs/                         # All 11 manuscripts, decks, extensions & reference papers
+├── outputs/                            # 50 verified CSV, JSON, PNG & compliance artifacts
+├── docs/                               # OpenAPI 3.1, Outputs Catalog, EGM Audit, NotebookLM Video Guide
+└── tests/test_biosync_suite.py         # Automated unit, physics, FMEA & manifest test suite
 ```
-├── README.md                          # This document
-├── sketch.ino                         # BioSync-AI Main Control Loop (ESP32-S3 Firmware)
-├── diagram.json                       # Hardware schematic for Wokwi Simulation
-├── libraries.txt                      # Required Arduino libraries
-├── scripts/                           # Reproducibility and simulation scripts
-│   ├── plot_fig3_biosignal.py         # Plots biosignal waveforms from data
-│   ├── plot_fig4_metrics.py           # Plots performance metrics from data
-│   ├── plot_fig5_radar.py             # Plots radar multidimensional comparison from data
-│   ├── plot_fig6_latency.py           # Plots latency/power metrics from data
-│   ├── calculate_flow_dynamics.py     # Simulates Hagen-Poiseuille equations (Eq 6 & 7)
-│   ├── simulate_biobert_inference.py  # Simulates INT8 quantized edge classification
-│   └── federated_learning_simulation.py# Simulates FedAvg and Differential Privacy (Extension)
-├── data/                              # Pre-populated datasets (CSVs) used for evaluation
-└── figures/                           # Visualizations of system performance and architecture
-```
 
-## System Architecture and Control Logic
+---
 
-The system is designed with four integrated layers:
-1. **Physical Sensing**: Continuous biosignal acquisition simulated via analog potentiometer readings.
-2. **Edge AI Inference**: Quantized BioBERT-Tiny classifying raw 128-sample buffers into distinct diagnostic states.
-3. **Agentic Control (LangGraph)**: Priority-ordered state graph ensuring failsafe response mechanisms.
-4. **Therapeutic Actuation & Telemetry**: Precise micro-servo transdermal valve control, NeoPixel LED status, and OLED feedback.
+## Quick Start
 
-![Medical IoT Architecture](figures/medical_iot_flowchart.png)
-![Agentic AI Control Flow](figures/iot_ai_flowchart.png)
-
-## Reproducing the Evaluation Results
-
-The agentic pipeline was thoroughly evaluated across 1000 simulated cycles. Our datasets in the `data/` directory hold the quantitative outcomes of these simulations. To reproduce the graphs exactly as shown in the manuscript, execute the plotting scripts.
-
-### Prerequisites
-
-To generate the figures and run the Python simulations:
+### 1. Run Verification Suite & Generate All 50 Outputs
 ```bash
-python3 -m venv venv
-source venv/bin/activate
-pip install numpy matplotlib
-cd scripts
-python plot_fig3_biosignal.py
-python plot_fig4_metrics.py
-python plot_fig5_radar.py
-python plot_fig6_latency.py
+pip install -r requirements.txt
+python3 scripts/run_all_outputs.py
+python3 tests/test_biosync_suite.py
 ```
-This will read the existing CSV datasets and output `.png` graphics into the `figures/` directory.
 
-### Figure 3: Biosignal Monitoring and Drug Delivery
-Shows stable homeostasis, mild inflammation, high infection transitions, and proportional valve servo control.
-![Figure 3](figures/fig3_biosignal_dynamics.png)
-
-### Figure 4: Comparative Performance Metrics
-Compares BioSync-AI's anomaly detection accuracy, decision latency, and prediction confidence against consumer wearables and traditional medical pumps.
-![Figure 4](figures/fig4_performance_metrics.png)
-
-### Figure 5: Multi-Dimensional Performance Radar
-Comprehensive analysis of BioSync-AI achieving full autonomous control and safety scores relative to passive wearables and reactive pumps.
-![Figure 5](figures/fig5_radar_comparison.png)
-
-### Figure 6: Latency and Power Analysis
-Demonstrates a 38-fold latency reduction over cloud equivalents with minimal power consumption on-device.
-![Figure 6](figures/fig6_latency_power.png)
-
-## Executing Mathematical Simulations
-The paper formulates advanced mechanical and computational principles. To run these technical validations independently:
+### 2. Launch the Interactive Clinical Digital Twin Studio & REST/SSE API
 ```bash
-# Verify Hagen-Poiseuille valve control mapping (Eq 6 & 7)
-python calculate_flow_dynamics.py
-
-# Simulate the INT8 BioBERT-Tiny quantization inference pass (Eq 3)
-python simulate_biobert_inference.py
-
-# Simulate the Federated Averaging with Differential Privacy extensions
-python federated_learning_simulation.py
+python3 backend/server.py --port 8080
+# Open http://127.0.0.1:8080 in your browser
 ```
 
-## Safety Mechanisms
-BioSync-AI employs dual safety barriers:
-1. **Hardware-Interlock**: The vitrimer tear-sensor overrides software, physically forcing the valve closed during structural failures.
-2. **Biological-Patience Constraint**: Firmware limits consecutive dosing updates, preventing dose-stacking toxicity.
+### 3. Simulate Firmware on Wokwi
+Upload `sketch.ino`, `biosync_weights.h`, `diagram.json`, and `libraries.txt` to [Wokwi](https://wokwi.com) (`AUTO_DEMO 1` runs a full 65-second deterioration, early-warning prediction, breach interlock, and recovery cycle).
 
-## Citation
-Please refer to the manuscript for comprehensive methodological details, physiological models, and discussion on clinical implications.
+---
+
+## Documentation & Video Production
+- **50-Output Registry:** [`docs/OUTPUTS_CATALOG.md`](docs/OUTPUTS_CATALOG.md) & [`outputs/OUTPUTS_MANIFEST.json`](outputs/OUTPUTS_MANIFEST.json)
+- **6-Part Video & NotebookLM Prompts Guide:** [`docs/NOTEBOOKLM_VIDEO_PRODUCTION_GUIDE.md`](docs/NOTEBOOKLM_VIDEO_PRODUCTION_GUIDE.md)
+- **EGM Technical Audit:** [`docs/EGM_AUDIT_REPORT.md`](docs/EGM_AUDIT_REPORT.md)
+- **Study PDFs Index:** [`study_pdfs/INDEX.md`](study_pdfs/INDEX.md)

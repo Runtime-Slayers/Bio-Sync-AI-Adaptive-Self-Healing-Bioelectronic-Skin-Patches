@@ -1,7 +1,12 @@
+import csv
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-import csv
-import os
+
+ROOT = Path(__file__).resolve().parent.parent
 
 def read_metrics_csv(filepath):
     metrics = []
@@ -19,10 +24,10 @@ def read_metrics_csv(filepath):
     return metrics, bio_sync, fitbit, pumps
 
 def main():
-    os.makedirs('../figures', exist_ok=True)
+    (ROOT / "figures").mkdir(parents=True, exist_ok=True)
     
     # Read data
-    metrics, bio_sync, fitbit, pumps = read_metrics_csv('../data/performance_comparison.csv')
+    metrics, bio_sync, fitbit, pumps = read_metrics_csv(ROOT / "data/performance_comparison.csv")
 
     # Plotting
     fig, ax = plt.subplots(figsize=(10, 6))
@@ -57,7 +62,8 @@ def main():
 
     plt.grid(axis='y', linestyle='--', alpha=0.7)
     plt.tight_layout()
-    plt.savefig('../figures/fig4_performance_metrics.png', dpi=300)
+    plt.savefig(ROOT / "figures/fig4_performance_metrics.png", dpi=300)
+    plt.close(fig)
     print("Figure 4 generated successfully in figures/fig4_performance_metrics.png")
 
 if __name__ == '__main__':

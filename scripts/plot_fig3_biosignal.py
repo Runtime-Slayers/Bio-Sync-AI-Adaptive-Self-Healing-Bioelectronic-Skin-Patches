@@ -1,7 +1,12 @@
-import numpy as np
-import matplotlib.pyplot as plt
 import csv
-import os
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+
+ROOT = Path(__file__).resolve().parent.parent
 
 def read_csv(filepath):
     x, y = [], []
@@ -14,13 +19,13 @@ def read_csv(filepath):
     return np.array(x), np.array(y)
 
 def main():
-    os.makedirs('../figures', exist_ok=True)
+    (ROOT / "figures").mkdir(parents=True, exist_ok=True)
 
     # Read data
-    t_a, bio_a = read_csv('../data/stable_state.csv')
-    t_b, bio_b = read_csv('../data/mild_inflammation.csv')
-    t_c, bio_c = read_csv('../data/high_infection.csv')
-    bio_load, angle = read_csv('../data/servo_response.csv')
+    t_a, bio_a = read_csv(ROOT / "data/stable_state.csv")
+    t_b, bio_b = read_csv(ROOT / "data/mild_inflammation.csv")
+    t_c, bio_c = read_csv(ROOT / "data/high_infection.csv")
+    bio_load, angle = read_csv(ROOT / "data/servo_response.csv")
 
     # Plotting
     fig, axs = plt.subplots(2, 2, figsize=(14, 8))
@@ -72,7 +77,8 @@ def main():
 
     plt.suptitle('BioSync-AI Real-Time Biosignal Monitoring and Therapeutic Response', fontsize=14, fontweight='bold')
     plt.tight_layout()
-    plt.savefig('../figures/fig3_biosignal_dynamics.png', dpi=300)
+    plt.savefig(ROOT / "figures/fig3_biosignal_dynamics.png", dpi=300)
+    plt.close(fig)
     print("Figure 3 generated successfully in figures/fig3_biosignal_dynamics.png")
 
 if __name__ == '__main__':

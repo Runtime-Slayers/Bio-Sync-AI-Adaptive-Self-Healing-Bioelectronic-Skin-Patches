@@ -1,0 +1,16 @@
+* BioSync-AI v3.0 MT3608 5V Boost Converter Switched Transient Verification
+* Updated L1=2.2uH (RHPZ=150.01 kHz, max crossover=30.00 kHz, ripple=48.85 mVpp < 50 mVpp)
+Vin in 0 DC 3.7000
+L1 in sw 2.2000u
+Vgate gate 0 PULSE(0 5 0 10n 10n 0.2167u 0.8333u)
+Ssw sw 0 gate 0 SWMOD
+.model SWMOD SW(Ron=0.05 Roff=1Meg Vt=2.5)
+Dout sw out DMOD
+.model DMOD D(Vfwd=0.3 Ron=0.05)
+Resr out c_n 0.02
+Cout c_n 0 22.0000u IC=5.0000
+Rload out 0 6.2500
+.tran 0.0417u 200.00u UIC
+.meas tran vout_avg AVG v(out) FROM=150.00u TO=200.00u
+.meas tran vout_pp PP v(out) FROM=150.00u TO=200.00u
+.end

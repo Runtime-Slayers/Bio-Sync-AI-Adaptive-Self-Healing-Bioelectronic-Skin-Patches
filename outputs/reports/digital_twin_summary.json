@@ -1,0 +1,11 @@
+{
+  "duration_s": 65.0,
+  "steps": 1625,
+  "early_warning_cycles": 429,
+  "breach_cycles": 50,
+  "breach_fail_closed_verified": true,
+  "max_servo_angle_deg": 160.0,
+  "max_flow_ul_min": 8.6228,
+  "max_reynolds_laminar": 0.60428,
+  "final_cumulative_mg": 0.00578
+}

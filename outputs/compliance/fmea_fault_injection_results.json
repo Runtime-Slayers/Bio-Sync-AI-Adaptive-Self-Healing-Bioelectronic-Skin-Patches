@@ -1,0 +1,47 @@
+{
+  "all_passed": true,
+  "tests": [
+    {
+      "fault_id": "FMEA-01",
+      "fault": "Vitrimer rupture during active dose",
+      "expected": "Valve=0 deg immediately",
+      "observed_angle": 0.0,
+      "passed": true
+    },
+    {
+      "fault_id": "FMEA-02",
+      "fault": "Simultaneous breach & pain override",
+      "expected": "Breach supersedes pain -> 0 deg",
+      "observed_angle": 0.0,
+      "passed": true
+    },
+    {
+      "fault_id": "FMEA-03",
+      "fault": "15ms rapid dose-stacking burst",
+      "expected": "Blocked during 40ms refractory",
+      "observed_angle": 20.0,
+      "passed": true
+    },
+    {
+      "fault_id": "FMEA-04",
+      "fault": "Instantaneous 140 deg bolus jump",
+      "expected": "Slew-limited <= 50 deg",
+      "observed_angle": 50.0,
+      "passed": true
+    },
+    {
+      "fault_id": "FMEA-05",
+      "fault": "Cumulative dose exceeds M_safety",
+      "expected": "Capped <= 20 deg",
+      "observed_angle": 20.0,
+      "passed": true
+    },
+    {
+      "fault_id": "FMEA-06",
+      "fault": "Single-cycle 3000 ADC motion spike",
+      "expected": "Kalman dampens spike < 1600",
+      "observed_filtered": 1399.95,
+      "passed": true
+    }
+  ]
+}

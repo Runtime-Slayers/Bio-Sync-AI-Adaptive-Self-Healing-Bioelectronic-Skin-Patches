@@ -1,0 +1,80 @@
+openapi: 3.1.0
+info:
+  title: BioSync-AI v3.0 Clinical Digital Twin & Edge Telemetry API
+  version: 3.0.0
+  description: >-
+    REST and SSE telemetry interface for BioSync-AI: INT8 Edge Inference,
+    Hagen-Poiseuille valve actuation, 2-compartment Pharmacokinetic Digital Twin,
+    Federated Learning (FedAvg + DP), and IEC-62304 FMEA safety verification.
+servers:
+  - url: http://127.0.0.1:8080
+    description: Local BioSync-AI Clinical Studio Server
+paths:
+  /api/v1/health:
+    get:
+      summary: Service & Edge AI Model Health
+      responses:
+        "200":
+          description: Service status and INT8 parameter count
+  /api/v1/predict:
+    post:
+      summary: Run INT8 BioSyncNet-Tiny Inference + SHAP Attribution + Agentic Control
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [window_adc]
+              properties:
+                window_adc:
+                  type: array
+                  items: { type: number }
+                breach_switch:
+                  type: boolean
+                  default: false
+                pain_override:
+                  type: boolean
+                  default: false
+      responses:
+        "200":
+          description: Predicted diagnostic state, probabilities, SHAP features, and valve command
+  /api/v1/twin/simulate:
+    post:
+      summary: Execute Closed-Loop Multi-Physics Digital Twin Simulation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                duration_s: { type: number, default: 30.0 }
+                scenario: { type: string, default: deterioration_recovery }
+      responses:
+        "200":
+          description: Summary metrics and downsampled closed-loop telemetry
+  /api/v1/safety/fmea:
+    get:
+      summary: Execute 6 Automated IEC-62304 / ISO-14971 FMEA Fault-Injection Checks
+      responses:
+        "200":
+          description: Pass/fail verification for all safety invariants
+  /api/v1/federated/summary:
+    get:
+      summary: Retrieve FedAvg + Differential Privacy Convergence Report
+      responses:
+        "200":
+          description: Federated learning accuracy and privacy-utility sweep
+  /api/v1/outputs:
+    get:
+      summary: Retrieve Verified 50-Output Software Engineering Manifest
+      responses:
+        "200":
+          description: Manifest JSON listing all verified generated outputs
+  /api/v1/stream:
+    get:
+      summary: Server-Sent Events (SSE) Live Telemetry Stream
+      responses:
+        "200":
+          description: Real-time text/event-stream telemetry frames

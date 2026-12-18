@@ -1,0 +1,8 @@
+{
+  "channels_per_patch": 1024,
+  "raw_features_dim": 22,
+  "pca_components": 12,
+  "pca_explained_variance_ratio_sum": 0.9993,
+  "rf_accuracy": 1.0,
+  "svm_accuracy": 1.0
+}

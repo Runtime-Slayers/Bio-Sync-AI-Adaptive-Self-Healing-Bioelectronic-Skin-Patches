@@ -1,0 +1,14 @@
+$kind: http-request
+name: Verify IEC-62304 FMEA Safety Interlocks
+method: GET
+url: "{{baseUrl}}/api/v1/safety/fmea"
+order: 4000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("All 6 FMEA safety invariants passed", function () {
+        pm.response.to.have.status(200);
+        const j = pm.response.json();
+        pm.expect(j.all_passed).to.eql(true);
+      });

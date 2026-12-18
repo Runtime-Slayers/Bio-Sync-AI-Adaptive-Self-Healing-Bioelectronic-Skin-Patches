@@ -1,0 +1,25 @@
+$kind: http-request
+name: Predict Diagnostic State & SHAP XAI
+method: POST
+url: "{{baseUrl}}/api/v1/predict"
+order: 2000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "window_adc": [2100,2140,2180,2210,2240,2270,2290,2310,2330,2350,2360,2380,2390,2400,2410,2420],
+      "breach_switch": false,
+      "pain_override": false
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 200 and SHAP attribution present", function () {
+        pm.response.to.have.status(200);
+        const j = pm.response.json();
+        pm.expect(j).to.have.property("predicted_class");
+        pm.expect(j).to.have.property("shap_attribution");
+      });

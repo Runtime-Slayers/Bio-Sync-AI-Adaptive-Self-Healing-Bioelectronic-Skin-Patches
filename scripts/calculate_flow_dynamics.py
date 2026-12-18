@@ -1,47 +1,48 @@
-import numpy as np
+"""Hagen-Poiseuille Microfluidic Valve Flow & Laminar Reynolds Verification."""
+
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
+
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import os
+import numpy as np
 
-# Physical constants from paper modeling
-# Equations (6) and (7)
-theta_max = 180  # Max servo angle
-A_max = 2.0  # Max valve cross-sectional area (mm^2)
-delta_P = 5.0  # Micropump diff pressure (kPa)
-mu_fluid = 2.0  # Drug solution viscosity (mPa*s)
-L_channel = 10.0 # Microchannel length (mm)
+from biosync.digital_twin import MicrofluidicValve
 
-# We compute flow rate Q_drug(theta) for angles from 0 to 180
-angles = np.linspace(0, 180, 500)
-
-# Equation (6): A_valve(theta) = A_max * sin^2((pi * theta) / (2 * theta_max))
-A_valve = A_max * np.sin((np.pi * angles) / (2 * theta_max))**2
-
-# Equation (7): Q_drug(theta) = (delta_P * A_valve^2) / (8 * pi * mu_fluid * L_channel)
-# Note: This is a proportional representation, converting units appropriately would scale Q.
-Q_drug = (delta_P * A_valve**2) / (8 * np.pi * mu_fluid * L_channel)
 
 def main():
-    os.makedirs('../figures', exist_ok=True)
-    
-    fig, ax1 = plt.subplots(figsize=(8, 6))
+    fig_dir = ROOT / "figures"
+    fig_dir.mkdir(parents=True, exist_ok=True)
 
-    color = 'tab:red'
-    ax1.set_xlabel('Servo Angle (Degrees)')
-    ax1.set_ylabel('Valve Area $A_{valve}$ (mm$^2$)', color=color)
-    ax1.plot(angles, A_valve, color=color, linewidth=2, label='Valve Area')
-    ax1.tick_params(axis='y', labelcolor=color)
+    valve = MicrofluidicValve()
+    angles = np.linspace(0.0, 180.0, 500)
+    area_mm2 = np.array([valve.area_mm2(a) for a in angles])
+    flow_ul_min = np.array([valve.flow_ul_per_min(a) for a in angles])
+    re_vals = np.array([valve.reynolds_number(a) for a in angles])
 
-    ax2 = ax1.twinx()  # instantiate a second axes that shares the same x-axis
-    color = 'tab:blue'
-    ax2.set_ylabel('Flow Rate $Q_{drug}$ (a.u.)', color=color)
-    ax2.plot(angles, Q_drug, color=color, linewidth=2, linestyle='--', label='Flow Rate')
-    ax2.tick_params(axis='y', labelcolor=color)
+    fig, ax1 = plt.subplots(figsize=(8.5, 5.5))
+    ax1.set_xlabel("Servo Angle (Degrees)")
+    ax1.set_ylabel("Valve Area $A_{valve}$ (mm$^2$)", color="tab:red")
+    ax1.plot(angles, area_mm2, color="tab:red", linewidth=2, label="Valve Area (mm$^2$)")
+    ax1.tick_params(axis="y", labelcolor="tab:red")
 
-    fig.tight_layout()  # otherwise the right y-label is slightly clipped
-    plt.title('Hagen-Poiseuille Microfluidic Flow Dynamics vs Servo Angle')
+    ax2 = ax1.twinx()
+    ax2.set_ylabel("Volumetric Flow Rate $Q_{drug}$ ($\\mu$L/min)", color="tab:blue")
+    ax2.plot(angles, flow_ul_min, color="tab:blue", linewidth=2, linestyle="--", label="Flow Rate ($\\mu$L/min)")
+    ax2.tick_params(axis="y", labelcolor="tab:blue")
+
+    plt.title(f"Hagen-Poiseuille Microfluidic Flow (Max Re={re_vals.max():.3f}, Laminar < 1)")
     plt.grid(True, alpha=0.3)
-    plt.savefig('../figures/flow_dynamics.png', dpi=300)
-    print("Flow dynamics computed and plot saved to figures/flow_dynamics.png")
+    fig.tight_layout()
+    out_path = fig_dir / "flow_dynamics.png"
+    plt.savefig(out_path, dpi=300)
+    plt.close(fig)
+    print(f"Saved {out_path} | Max Q={flow_ul_min.max():.2f} uL/min | Max Re={re_vals.max():.4f}")
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     main()

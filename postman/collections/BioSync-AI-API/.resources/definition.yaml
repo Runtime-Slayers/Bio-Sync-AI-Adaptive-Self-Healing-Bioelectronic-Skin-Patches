@@ -1,0 +1,9 @@
+$kind: collection
+name: BioSync-AI Clinical Digital Twin API v3.0
+description: >-
+  Git-native Postman v3 collection for testing BioSync-AI v3.0 Edge AI
+  inference, Digital Twin pharmacokinetic simulations, FMEA safety interlocks,
+  and federated learning telemetry.
+variables:
+  - key: baseUrl
+    value: "http://127.0.0.1:8080"
