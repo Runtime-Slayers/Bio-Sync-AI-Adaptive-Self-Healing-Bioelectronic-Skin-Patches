@@ -288,7 +288,7 @@
       "path": "cad/CAD_DESIGN_REPORT.json",
       "description": "B-Rep metrology, interference & ECAD sizing report",
       "exists": true,
-      "size_bytes": 1385
+      "size_bytes": 1862
     },
     {
       "id": "CAD-10",

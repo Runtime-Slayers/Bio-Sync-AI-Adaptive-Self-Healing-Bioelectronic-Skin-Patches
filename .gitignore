@@ -12,6 +12,7 @@ __pycache__/
 venv/
 .pytest_cache/
 
-# Local CAD scratch / temporary staged HF folder
+# Local CAD scratch / temporary staged HF folder & local YouTube kit
 outputs/models/hf_staged/
+video_scripts/
 *.tmp

@@ -1,0 +1,53 @@
+{
+  "version": "BioSync-AI v4.0",
+  "static_memory_arena": {
+    "oect_temp_dma_ring_bytes": 320,
+    "int8_weights_bytes": 212,
+    "fp16_jacobian_bytes": 32,
+    "kalman_state_bytes": 64,
+    "pbpk_10s_lookahead_bytes": 2128,
+    "micro_fedavg_dp_buffer_bytes": 1696,
+    "core1_isr_rtos_stack_bytes": 8192,
+    "telemetry_frame_scratch_bytes": 158720,
+    "total_static_sram_bytes": 171364,
+    "total_static_sram_kb": 167.35,
+    "sram_budget_kb": 168.0,
+    "dynamic_malloc_calls": 0,
+    "within_budget": true
+  },
+  "hasq_neural_ode_heun": {
+    "jacobian_dtype": "float16",
+    "residual_dtype": "int8",
+    "integrator": "Fixed-Step Heun (2 substeps/40ms, zero RK45 jitter)",
+    "sample_state_output": [
+      -0.1333,
+      -0.0609,
+      -0.0442,
+      0.0654
+    ],
+    "finite_stable": true
+  },
+  "monte_carlo_10k_safety": {
+    "monte_carlo_trials": 10000,
+    "breach_fault_trials": 6764,
+    "breach_fail_closed_passed": 6764,
+    "pbpk_cap_trials": 3236,
+    "pbpk_cap_passed": 3236,
+    "overall_pass_rate_pct": 100.0,
+    "all_10k_passed": true,
+    "max_isr_latency_us": 1.63,
+    "mean_isr_latency_us": 1.148,
+    "mean_core1_compute_ms": 8.4,
+    "max_core1_jitter_us": 0.27
+  },
+  "micro_fedavg_poisoning_resilience": {
+    "clients": 10,
+    "byzantine_clients": 2,
+    "epsilon_dp": 0.5,
+    "naive_fedavg_l2_error": 3.9373,
+    "robust_trimmed_dp_l2_error": 1.0352,
+    "naive_cosine_alignment": -0.353,
+    "robust_cosine_alignment": 0.8139,
+    "poisoning_mitigated": true
+  }
+}

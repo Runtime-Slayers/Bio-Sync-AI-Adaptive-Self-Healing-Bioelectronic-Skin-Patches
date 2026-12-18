@@ -1,10 +1,16 @@
 {
-  "assembly_name": "BioSync_AI_Patch_v3_Assembly",
+  "assembly_name": "BioSync_AI_Patch_v4_Assembly",
   "dimensions_mm": {"length": 62.0, "width": 44.0, "height": 14.2},
-  "solid_count": 19,
-  "total_volume_mm3": 20587.024,
-  "surface_area_mm2": 24669.070,
-  "center_of_mass_mm": [0.746, 0.055, 6.809],
+  "solid_count": 23,
+  "total_volume_mm3": 20697.9721,
+  "surface_area_mm2": 25173.2445,
+  "center_of_mass_mm": [0.726, 0.049, 6.799],
+  "v4_cad_upgrades": [
+    "FailClosed_Spring_Collar_v4 with positive 0-deg mechanical end-stop lug at CAM_X=-7.0",
+    "Vitrimer_GPIO7_Tripwire_Bus_v4 + perimeter strain-relief groove directing >4.5 MPa shear cleanly across ISR tripwire first",
+    "MCP6001_Core1_EMI_Shield_v4 grounded EMI fence at (23.6, 2.0) isolating AFE & Core-1 comparator traces from MT3608",
+    "Reservoir_Compliance_Cap_v4 elastomeric pressure-relief cap at RES_X=-17.5 (R=6.8 mm preserved)"
+  ],
   "verification": {
     "brep_valid": true,
     "interference_free": true,
