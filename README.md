@@ -83,7 +83,99 @@ Every benchmark CSV, JSON, PNG, and compliance file is deterministically regener
 
 ---
 
-## 6. Literature Gap Analysis, API & Quick Verification
+## 6. Working Directory Structure & File Split (`127` Tracked Files)
+
+To keep firmware execution, 3D CAD geometry, Python modeling, compliance verification, API services, and educational PDFs decoupled and easy to navigate, the working directory is split into the following Markdown hierarchy:
+
+```text
+Bio-Sync-AI-Adaptive-Self-Healing-Bioelectronic-Skin-Patches/
+├── README.md                          # Master documentation, evolution ledger & directory map
+├── .gitignore                         # Ignores OS/cache junk & local-only video_scripts/
+├── requirements.txt                   # Python runtime dependencies
+├── sketch.ino                         # Root Wokwi ESP32-S3 interactive HIL firmware (v3.0 sync)
+├── biosync_weights.h                  # Exported 212-byte INT8 C++ model weight header
+├── diagram.json                       # Wokwi circuit schematic netlist
+├── libraries.txt                      # Wokwi Arduino library manifest
+├── wokwi-project.txt                  # Upstream Wokwi project reference link
+│
+├── firmware/                          # Microcontroller C++ firmware split by milestone
+│   ├── v1_hackathon/                  # Rectified legacy sketches (sketch_v1_fixed.ino, sketch_tank_fixed.ino, diagram-2.json)
+│   ├── v3_predictive_ai/              # Production v3.0 Edge AI sketch + biosync_weights.h
+│   └── v4_baremetal_pbpk/             # v4.0 Zero-malloc 167.35 KB Core-1 arena, HASQ Heun, 10s PBPK & <2 us ISR
+│
+├── src/biosync/                       # Core installable Python engineering package
+│   ├── __init__.py                    # Package exports & version surface
+│   ├── edge_ai.py                     # BioSyncNetTiny (212B INT8, ZCR fix) + BioSync-Matrix (FFT/PCA/RF/SVM/MDP)
+│   ├── digital_twin.py                # OECTTransducer, VitrimerSubstrate, MicrofluidicValve, Kalman1D, 2-Comp PK
+│   ├── federated.py                   # FedAvg + (epsilon, delta)-Differential Privacy simulator
+│   ├── clinical_metrics.py            # Clarke Error Grid, MARD, 0.74 Wh Battery Budget & LMIC BOM scaling
+│   ├── pipeline.py                    # End-to-end 50-output orchestrator + LangGraph FHIR telemetry schema
+│   └── v4_engine.py                   # v4.0 SRAM profiler, HASQNeuralODEHeun, 10s PBPK cap, 10K Monte Carlo & FL defense
+│
+├── cad/                               # Mechanical 3D CAD, Cycles studio renders & Ngspice ECAD
+│   ├── CAD_DESIGN_REPORT.json         # Metrology (23 solids, 0 overlaps) + LDO/Boost/I2C/AFE verification
+│   ├── scripts/build_biosync_patch.py # Parametric Build123d generator (v4.0 23-solid assembly)
+│   ├── ecad/                          # SPICE netlists (biosync_ldo_3v3.cir, biosync_boost_5v.cir, biosync_oect_afe_lpf.cir)
+│   ├── models/                        # Verified v3 & v4 STEP, STL, GLB, BLEND, SVG & multi-view/cutaway PNGs
+│   └── renders/                       # Blender Cycles photorealistic renders (hero, exploded, cutaway)
+│
+├── backend/                           # Local telemetry & inference server layer
+│   ├── server.py                      # Zero-dependency HTTP/SSE streaming server
+│   └── fastapi_app.py                 # Optional FastAPI ASGI interface matching OpenAPI 3.1
+├── dashboard/                         # Real-time clinical digital twin web studio (index.html)
+├── companion_app/                     # Vercel-deployable 6-tab interactive sandbox (index.html + vercel.json)
+│
+├── data/                              # Raw benchmark CSVs & Monte Carlo safety summary JSON
+├── figures/                           # System connection diagram, CAD stack diagram, Wokwi schematic & summary plots
+├── outputs/                           # Deterministic verification suite artifacts (50 v3 + v4 benchmark)
+│   ├── OUTPUTS_MANIFEST.json          # Master verification registry
+│   ├── compliance/                    # ISO 14971 / IEC 62304 FMEA matrix CSV & 6/6 fault-injection JSON
+│   ├── data/                          # 8 physics/PK/Clarke/FL time-series CSV datasets
+│   ├── figures/                       # 10 publication-grade analytical figures
+│   ├── models/                        # Quantized weights JSON (biosyncnet_tiny_weights.json)
+│   └── reports/                       # Confusion matrix, XAI SHAP, power, BOM, Clarke, MDP & v4 10K MC JSONs
+│
+├── scripts/                           # Stand-alone generators, verifiers & plotters (15 scripts)
+│   ├── run_all_outputs.py             # Regenerates all 50 v3 artifacts
+│   ├── run_v4_benchmarks.py           # Runs v4 SRAM, HASQ, 10,000 Monte Carlo & Byzantine FL checks
+│   ├── generate_architecture_diagrams.py # Renders system_connection_diagram.png & cad_layer_stack_diagram.png
+│   ├── generate_study_pdfs.py         # Builds all 8 illustrated scratch-to-advanced study guide PDFs
+│   └── ...                            # Synthetic dataset, flow dynamics, FL, safety & plotting scripts
+│
+├── study_pdfs/                        # Educational textbooks & peer-reviewed citations (zero manuscript drafts)
+│   ├── INDEX.md                       # Complete curriculum guide across all 8 volumes + 4 papers
+│   ├── generated_guides/              # 8 self-contained PDFs (Vol 01..08 incl. Layman Parallelization & CAD Wiring)
+│   └── reference_papers/              # 4 external PDFs (Liu2025, Zhang2026, Walsh2020 DOME, Talasila2023 DTaaS)
+│
+├── docs/                              # Technical audit specs & gap analysis
+│   ├── LITERATURE_GAP_ANALYSIS_V4.md  # 2021–2026 SOTA synthesis, Comparative Gap Matrix & paper positioning
+│   ├── EGM_AUDIT_REPORT.md            # Engineering bug-hunt & rectification log
+│   ├── OUTPUTS_CATALOG.md             # Explanations for every output artifact
+│   └── openapi.yaml                   # OpenAPI 3.1 contract for backend telemetry routes
+│
+├── postman/                           # Git-native Postman v3 API collection & local environment YAML
+├── mlops/                             # Hugging Face model card exporter & Kaggle benchmark kernel
+└── tests/                             # Automated verification suite (15/15 passing tests)
+    ├── test_biosync_suite.py          # 10 v3 physics, INT8, ZCR, FMEA, Clarke & manifest tests
+    └── test_biosync_v4.py             # 5 v4 static SRAM, HASQ Heun, 10s PBPK cap, 10K MC & poisoning tests
+```
+
+*(Note: Optional local media files inside `video_scripts/` are intentionally excluded from Git via `.gitignore`.)*
+
+### Quick Directory Split Responsibility Matrix
+
+| Directory Group | Purpose & Audience | Separation Rule |
+| :--- | :--- | :--- |
+| `firmware/` + `sketch.ino` | **On-Device Execution (ESP32-S3)** | Deterministic `C++` split cleanly across `Core 1` real-time safety (`< 2 µs` ISR) and `Core 0` comms; isolated from Python simulators. |
+| `src/biosync/` + `scripts/` + `tests/` | **Simulation, Digital Twin & CI Verification** | Pure testable Python math (`edge_ai`, `digital_twin`, `v4_engine`) with automated pass/fail assertions in `tests/`. |
+| `cad/` + `figures/` | **Physical Packaging, SPICE & Wiring Blueprints** | Parametric `Build123d` solid geometry (`STEP`/`STL`), Ngspice analog front-end netlists, Cycles renders, and system diagrams. |
+| `backend/` + `dashboard/` + `companion_app/` + `postman/` | **Clinician Studio & Interactive Playground** | Asynchronous HTTP/SSE telemetry, OpenAPI/Postman tests, and Vercel static web app decoupled from the real-time skin control loop. |
+| `outputs/` + `data/` | **Reproducible Artifacts & Audit Proof** | Generated datasets, confusion matrices, compliance FMEA logs, and `10,000`-trial Monte Carlo evidence tracked via `OUTPUTS_MANIFEST.json`. |
+| `study_pdfs/` + `docs/` | **Scratch-to-Advanced Learning & Research Audits** | Self-contained 8-volume illustrated Study PDFs, 4 external literature PDFs, and 2021–2026 SOTA gap documentation (zero manuscript drafts). |
+
+---
+
+## 7. Literature Gap Analysis, API & Quick Verification
 
 - **2021–2026 Literature & Software/Real-Time Gap Analysis:** [`docs/LITERATURE_GAP_ANALYSIS_V4.md`](docs/LITERATURE_GAP_ANALYSIS_V4.md)
 - **Live Clinical Backend, OpenAPI & Postman v3:** [`backend/fastapi_app.py`](backend/fastapi_app.py), [`backend/server.py`](backend/server.py), [`dashboard/index.html`](dashboard/index.html), [`docs/openapi.yaml`](docs/openapi.yaml), [`postman/`](postman/)
