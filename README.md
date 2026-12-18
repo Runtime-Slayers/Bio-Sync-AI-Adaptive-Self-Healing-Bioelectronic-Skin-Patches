@@ -1,89 +1,96 @@
-# BioSync-AI v4.0: Zero-Allocation Bare-Metal Edge-AI & Self-Healing Bioelectronic Skin Patch
+# BioSync-AI v4.0: Adaptive Self-Healing Bioelectronic Skin Patch Platform
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Wokwi Live Simulation](https://img.shields.io/badge/Wokwi-Live%20Simulation-brightgreen?logo=wokwi)](https://wokwi.com/projects/471625182489782273)
-[![Architecture](https://img.shields.io/badge/Architecture-v4.0%20Zero--Allocation-blue)](firmware/v4_baremetal_pbpk/sketch.ino)
-[![Hardware: ESP32-S3](https://img.shields.io/badge/Hardware-ESP32--S3%20240MHz-green.svg)](firmware/v3_predictive_ai/sketch.ino)
-[![CAD: 23-Solid STEP 0 Overlaps](https://img.shields.io/badge/CAD-23--Solid%20STEP%200%20Overlaps-teal.svg)](cad/models/biosync_patch_v4.step)
-[![Status: TRL 3-4 Simulation & HIL](https://img.shields.io/badge/Status-TRL%203--4%20Simulation%20%26%20HIL-amber)](docs/LITERATURE_GAP_ANALYSIS_V4.md)
+[![Architecture](https://img.shields.io/badge/Architecture-v4.0%20Bare--Metal%20167.35KB-22d3ee)](firmware/v4_baremetal_pbpk/sketch.ino)
+[![Edge AI](https://img.shields.io/badge/Edge%20AI-212B%20INT8%20%2B%20HASQ%20ODE-orange)](src/biosync/v4_engine.py)
+[![CAD: 23-Solid STEP](https://img.shields.io/badge/CAD-23--Solid%20STEP%200%20Collisions-teal)](cad/models/biosync_patch_v4.step)
+[![Tests: 15/15 OK](https://img.shields.io/badge/Tests-15%2F15%20Passing%20%2B%2050%20Outputs-34d399)](outputs/OUTPUTS_MANIFEST.json)
+[![Status: TRL 3-4 Honest Audit](https://img.shields.io/badge/Scope-TRL%203--4%20Simulation%20%26%20HIL-amber)](docs/LITERATURE_GAP_ANALYSIS_V4.md)
 
-> **BioSync-AI** is an autonomous closed-loop bioelectronic wearable patch prototype combining **212-byte INT8 + HASQ mixed-precision Neural-ODE (FP16 Jacobians + fixed-step Heun)** inference inside a **zero-`malloc` `167.35 KB` Core-1-pinned static arena**, a **2-compartment Pharmacokinetic Digital Twin (PBPK)** with **`10 s` tissue-saturation lookahead (`> 3.80 mg/L` valve cap)**, a **`< 2 µs` `IRAM_ATTR` hardware-interrupt fail-closed Vitrimer tear interlock**, a **1,024-channel `BioSync-Matrix` (`FFT + PCA + RF + MDP`) extension**, a **23-solid parametric 3D CAD/ECAD prototype**, and **`50+` verified outputs + `10,000`-trial Monte Carlo fault validation**.
+> **BioSync-AI** transforms a passive bandage into an autonomous **closed-loop dermal reflex arc**: an organic electrochemical transistor (**OECT**) reads interstitial fluid shifts without drawing blood, a dynamic covalent **Vitrimer** substrate monitors & heals mechanical strain while wiring a **`< 2 µs` hardware-interrupt (`ISR`) fail-closed interlock**, and a **bare-metal dual-core `ESP32-S3`** controller runs deterministic Edge AI, tissue pharmacokinetic forecasting (**2-compartment PBPK**), and **Federated Privacy (`ε = 0.50`)** inside **`167.35 KB` zero-`malloc` static SRAM**.
 >
-> **Scope Disclaimer:** BioSync-AI is an open-source **TRL 3–4** engineering research prototype evaluated in mathematical digital twins, OpenCASCADE `STEP` / Ngspice CAD-ECAD solvers, FMEA fault injection, and Wokwi `ESP32-S3` hardware-in-the-loop simulation using synthetic biosignals. It has **not** undergone wet-lab device fabrication, animal testing, or human clinical trials yet.
+> **Strict Scientific Honesty Boundary:** BioSync-AI is an open-source **Technology Readiness Level (TRL) 3–4** research platform validated across mathematical twins, OpenCASCADE `STEP` / Ngspice CAD-ECAD solvers, `10,000`-trial Monte Carlo fault injection, and Wokwi `ESP32-S3` hardware-in-the-loop simulation using synthetic biosignals. It has **not** undergone wet-lab polymer fabrication, animal trials, or human clinical studies yet.
 
 ---
 
-## Live Wokwi Simulation & Circuit Schematic
+## 1. End-to-End System Connection & Bare-Metal Dual-Core Diagram
 
-Run the interactive hardware-in-the-loop (HIL) simulation directly in your browser:
-- **Live Interactive Wokwi Project:** [https://wokwi.com/projects/471625182489782273](https://wokwi.com/projects/471625182489782273)
+Every analog, mechanical, safety, power, and dual-core parallel interface in **v4.0** is isolated explicitly so slow Wi-Fi/OLED/FedAvg tasks (`Core 0`) can never introduce jitter or block emergency fail-closed shutdown (`Core 1` + `IRAM_ATTR GPIO 7`):
+
+![BioSync-AI v4.0 System Connection Diagram](figures/system_connection_diagram.png)
+
+### Live Wokwi Hardware-in-the-Loop (HIL) Wiring & Schematic
+- **Interactive Wokwi Project:** [https://wokwi.com/projects/471625182489782273](https://wokwi.com/projects/471625182489782273)
 
 ![Wokwi Hardware Circuit Schematic](figures/wokwi_circuit_diagram.png)
 
 ---
 
-## 3D Mechanical Prototype (`Build123d` CAD & Blender Cycles Studio)
+## 2. Version-by-Version Evolution (`v1.0` -> `v4.0` Forensic Story)
 
-| Studio Hero (`62 × 44 × 14.2 mm`) | Exploded Multi-Part Stack | Quarter Internal Cutaway |
+Rather than hiding early prototype flaws, this repository documents every iteration transparently from a hackathon proof-of-concept into a medically audited bare-metal architecture:
+
+| Version | Architecture Stage | Key Capabilities Added | Critical Flaws Audited & Rectified | Primary Code |
+| :--- | :--- | :--- | :--- | :--- |
+| **v1.0** *(Baseline)* | **Reactive Hackathon Prototype** | Initial ESP32 analog threshold triggers (`analogRead > T`), OLED display, micro-servo pinch actuation, and LED tank monitor. | **4 Firmware Bugs Fixed:** (1) `bioPat()` 40 ms anti-chatter timer blocked emergency tear closure; (2) `tF*0.04+36` displayed `~78 °C`; (3) LED tank sketch wired to ESP32-S3 SPI-flash pins `35–37`; (4) dry tank silently auto-refilled to `200 mL`. | [`firmware/v1_hackathon/`](firmware/v1_hackathon/) |
+| **v2.0 / v3.0** *(Audited TinyML)* | **212-Byte INT8 AI + Digital Twin + CAD** | True quantized `8 -> 16 -> 4` neural network (`212 INT8 bytes`), 1D Kalman smoother, Hagen-Poiseuille valve equations, `6/6` ISO 14971 FMEA checks, and 19-solid Build123d CAD. | **Fixed 4 Core Bugs:** (1) Mean-centered ZCR (unipolar `[0..4095]` check locked `feat[5]=-1.0`); (2) Removed fake weightless `if/else` Python stub; (3) `ReLU6 (ACT_MAX=6.0)` fixed `46.88% -> 98.00%` INT8 shift crash (`0` HIGH/CRITICAL missed as STABLE); (4) Fixed `A_max=2.0 mm²` `Re=15,952.78` turbulence to `Re=0.60428`; inserted `MCP6001` buffer eliminating `-1,000 mV` RC droop; retired unverified `8h / 15W` battery guess (`1.84 h` mixed). | [`firmware/v3_predictive_ai/`](firmware/v3_predictive_ai/) & [`src/biosync/`](src/biosync/) |
+| **v3.5** *(Spatial)* | **`BioSync-Matrix` (1,024-Ch Extension)** | Extends 1-spot sensing to a `32 × 32` (`1,024`-ch) grid via 2D-FFT + `12` PCA axes (`99.93%` variance), RF/SVM comparison, MDP RL (`0°/40°/100°/160°`), and asynchronous LangGraph FHIR alert routing. | Explicitly qualified `100.0%` RF/SVM classification strictly as a **structured synthetic spatial-field proof** under `Walsh et al. (2020)` DOME validation ethics—preventing overclaiming live human wound readiness. | [`src/biosync/edge_ai.py`](src/biosync/edge_ai.py) & [`src/biosync/pipeline.py`](src/biosync/pipeline.py) |
+| **v4.0** *(Production Ref)* | **Bare-Metal Core-1 HASQ + PBPK + 23-Solid CAD** | **Zero-`malloc` `167.35 KB` static arena**, Core 1 pinning (`8.40 ms`, `<0.27 µs` jitter), **HASQ Neural-ODE** (`FP16` Jacobians + `INT8` residuals + fixed 2-stage Heun), **2-Comp PBPK `10 s` lookahead (`>3.80 mg/L` cap)**, **`<2 µs` `IRAM_ATTR GPIO 7` ISR**, **`10,000/10,000` Monte Carlo pass**, Byzantine-resilient `ε=0.50` FedAvg, and **23-solid CAD**. | Eliminates FreeRTOS/heap fragmentation, adaptive-RK45 SRAM overflow, delayed tissue drug-stacking toxicity, `30 min–24 h` unguarded vitrimer tear exposure, and `20%` federated poisoning (`cosine -0.353 -> +0.8139`). | [`firmware/v4_baremetal_pbpk/`](firmware/v4_baremetal_pbpk/) & [`src/biosync/v4_engine.py`](src/biosync/v4_engine.py) |
+
+---
+
+## 3. Interactive Companion Web App (`companion_app/` — Vercel Ready)
+
+Explore the entire hardware, software, CAD, and simulation stack visually inside the zero-dependency static **BioSync-AI v4.0 Interactive Sandbox** ([`companion_app/index.html`](companion_app/index.html) + [`companion_app/vercel.json`](companion_app/vercel.json)):
+
+- **Tab 1 — 23-Solid 3D/2.5D CAD Layer Explorer:** Slide vertical **Z-Explode spacing (`0–16 mm`)**, toggle **Isometric Stack vs. X-Z Cross-Section vs. v4.0 Upgrade Highlight**, and click any physical layer (`Vitrimer_Substrate`, `FailClosed_Spring_Collar_v4`, `MCP6001_Core1_EMI_Shield_v4`, `Reservoir_Compliance_Cap_v4`, `Carrier_PCB`, etc.) to inspect exact bounding heights, volumes (`mm³`), power rails, and C++/Python bindings.
+- **Tab 2 — Interactive Animated Connection & Dual-Core Diagram:** Isolate live electron/packet flow across **OECT → MCP6001 → ADC**, **Vitrimer Tear → `<2 µs` GPIO 7 ISR**, **3.3V LDO vs 5V 2.2 µH Boost**, and **Core 1 ↔ Core 0 Parallelism**.
+- **Tab 3 — Live Physics & PBPK Simulators:** Pull tensile stress past `4.5 MPa`, toggle the `MCP6001` `-1,000 mV` droop fix, trigger the `Re = 15,952` microfluidic turbulence bug vs `0.60428`, inject `+3,000 ADC` EMI spikes into the adaptive Kalman filter, test `10 s` PBPK `>3.80 mg/L` valve capping, and scale `1K / 100K / 10M` LMIC BOM pricing.
+- **Tab 4–6 — Evolution Library (`8` Study PDFs), Forensic Bug-vs-Fix Vault & Two Truths and a Lie Arcade.**
+
+```bash
+# Deploy companion app cleanly to Vercel (or preview locally via Python http.server)
+cd companion_app && vercel --prod
+```
+
+---
+
+## 4. 23-Solid CAD Layer Stack & Blender Cycles Hardware Studio
+
+| Exploded Z-Stack & Software Mapping | Studio Hero (`62 × 44 × 14.2 mm`) | Internal Quarter Cutaway |
 | :---: | :---: | :---: |
-| ![Hero](cad/renders/biosync_hero.png) | ![Exploded](cad/renders/biosync_exploded.png) | ![Cutaway](cad/renders/biosync_cutaway.png) |
+| ![CAD Layer Stack](figures/cad_layer_stack_diagram.png) | ![Hero](cad/renders/biosync_hero.png) | ![Cutaway](cad/renders/biosync_cutaway.png) |
 
-- **v4.0 CAD Enclosure (`23` solids, `0` collisions):** [`cad/models/biosync_patch_v4.step`](cad/models/biosync_patch_v4.step) (`20,697.9721 mm³`, `25,173.2445 mm²`, `1` connected mechanical component verified via `gemcad_check_step`) upgrades v3.0's 19-solid build with:
-  1. **`FailClosed_Spring_Collar_v4`**: positive `0°` mechanical end-stop lug on the cam pinch seat (`CAM_X = -7.0`).
-  2. **`Vitrimer_GPIO7_Tripwire_Bus_v4` + strain-relief groove**: perimeter channel guiding `> 4.5 MPa` shear cleanly across the `GPIO 7` tripwire first.
-  3. **`MCP6001_Core1_EMI_Shield_v4`**: grounded EMI fence isolating analog front-end & ISR comparator traces from `MT3608` switching transients.
-  4. **`Reservoir_Compliance_Cap_v4`**: elastomeric pressure-relief cap (`RES_X = -17.5`, `R = 6.8 mm` preserved).
-- **ECAD Power & AFE Sizing:** `AP2112K-3.3V` LDO (`65 dB` PSRR @ 1 kHz, `T_j = 93.74 °C`, `31.26 °C` margin), `MT3608` 5V Boost (`L = 2.2 µH`, `RHPZ = 150.011 kHz`, `48.852 mVpp` ripple), `I2C` 400 kHz OLED (`238.94 ns` rise time), and `MCP6001`-buffered `50.05 Hz` OECT anti-aliasing LPF (`1000 mV` unbuffered droop eliminated to `< 10 mV`, [`cad/CAD_DESIGN_REPORT.json`](cad/CAD_DESIGN_REPORT.json)).
+- **Parametric B-Rep Metrology (`cad/models/biosync_patch_v4.step`):** `23` valid solids, `62.0 × 44.0 × 14.2 mm`, `20,697.9721 mm³`, `25,173.2445 mm²`, **`0` colliding pairs**, **`1` connected component** (`gemcad_check_step` verified; [`cad/CAD_DESIGN_REPORT.json`](cad/CAD_DESIGN_REPORT.json)).
+- **4 Structural v4.0 CAD Additions:** (1) `FailClosed_Spring_Collar_v4` (`0°` hard end-stop lug), (2) `Vitrimer_GPIO7_Tripwire_Bus_v4` + perimeter strain groove, (3) `MCP6001_Core1_EMI_Shield_v4`, and (4) `Reservoir_Compliance_Cap_v4`.
+- **ECAD Power & AFE Sizing (`cad/ecad/*.cir`):** `AP2112K-3.3V` LDO (`65 dB PSRR`, `Tj = 93.74 °C`), `MT3608` 5V Boost (`L = 2.2 µH -> 150.011 kHz` RHPZ, `48.852 mVpp` ripple), `I2C` 400 kHz (`238.94 ns` rise time), `MCP6001` buffered `50.05 Hz` LPF.
 
 ---
 
-## Architectural Evolution (`v1.0 -> v4.0 Zero-Allocation Architecture`)
+## 5. Explaining Every Repository Output & Artifact (`50` v3 + v4 + PDF Guides)
 
-```text
-┌────────────────────────┐      ┌────────────────────────┐      ┌────────────────────────┐      ┌────────────────────────┐
-│  BioSync-AI v1.0       │      │  BioSync-AI v2.0/v3.0  │      │  BioSync-AI v3.0       │      │  BioSync-AI v4.0       │
-│  Naive Thresholds      │ ───► │  212B INT8 & Studio    │ ───► │  Digital Twin & CAD    │ ───► │  Bare-Metal PBPK       │
-│  - Reactive Dosing     │      │  - ReLU6 (ACT_MAX=6.0) │      │  - Re=0.60428 Laminar  │      │  - 167.35 KB Static    │
-│  - No Prediction       │      │  - 98.00% Test Acc.    │      │  - 6/6 FMEA Passed     │      │  - HASQ + 10s Lookahead│
-│  - BioPat 40ms Bug     │      │  - ZCR & OLED Rectified│      │  - 50/50 Outputs OK    │      │  - 10,000 Monte Carlo  │
-└────────────────────────┘      └────────────────────────┘      └────────────────────────┘      └────────────────────────┘
-```
+Every benchmark CSV, JSON, PNG, and compliance file is deterministically regenerated and verified against strict schema checks (`outputs/OUTPUTS_MANIFEST.json`, `docs/OUTPUTS_CATALOG.md`):
 
-### Key Defects Audited & Gaps Closed in `v3.0` + `v4.0`
-1. **Zero-`malloc` Bare-Metal Determinism (`firmware/v4_baremetal_pbpk/sketch.ino`):** `167.35 KB` compile-time static SRAM arena (`static_assert <= 168 KB`, `0` dynamic `malloc`/`free`), pinning closed-loop sensing + HASQ + PBPK + `< 2 µs` `IRAM_ATTR` ISR strictly to ESP32-S3 **Core 1** (`8.40 ms` compute, `0.27 µs` max simulated jitter) while isolating OLED/BLE/Micro-FedAvg onto **Core 0**.
-2. **HASQ Mixed-Precision Neural-ODE + Fixed-Step Heun (`src/biosync/v4_engine.py`):** `FP16` Jacobians + calibrated `INT8` residual trajectories (`98.00%` base classifier accuracy after fixing `-1.0` unsigned ZCR & `46.88%` `>> 8` bit-shift bugs) integrated over 2 fixed Heun stages with zero adaptive-RK45 SRAM bloat.
-3. **Predictive 2-Compartment PBPK (`c_cent`, `c_periph`) & Laminar Fluidics:** `10.0 s` (`250`-step) lookahead proactively steps down/caps valves whenever predicted peripheral tissue saturation exceeds **`> 3.80 mg/L`**, fed by Hagen-Poiseuille laminar flow (`8.6228 µL/min` @ `160°`, `Re = 0.60428`, fixing an early `2.0 mm²` `Re = 15,952.78` bug).
-4. **Vitrimer Tear Interlock & `10,000` Monte Carlo Fault Safety:** Active-low `GPIO 7` (`45 kΩ` pull-up, `4.5 MPa` threshold) bypasses motor refractory timers to clamp PWM inside SRAM ISR (`10,000/10,000 = 100.0%` fault/cap pass rate, `max ISR = 1.63 µs < 2.0 µs`, [`outputs/reports/v4_baremetal_pbpk_benchmark.json`](outputs/reports/v4_baremetal_pbpk_benchmark.json)).
-5. **Poisoning-Resilient Micro-FedAvg (`ε = 0.50`):** Bounded norm clipping (`0.25`) + coordinate trimmed mean resists `20%` Byzantine poisoning (`cosine -0.353 -> +0.8139`).
+| Category | Exact Artifacts Generated | What They Prove & Honest Boundary |
+| :--- | :--- | :--- |
+| **1. Edge AI & XAI (`outputs/models/`, `outputs/reports/`)** | `biosyncnet_tiny_weights.json`, `edge_ai_confusion_matrix.csv`, `edge_ai_training_history.csv`, `edge_ai_xai_shap_summary.csv`, `outputs/figures/fig_edge_ai_*.png`, `fig_xai_shap_attribution.png` | `212` `INT8` params (`98.00%` on `1,200` held-out synthetic windows; `0` HIGH/CRITICAL misclassified downward as STABLE); XAI ranks signal magnitude/dispersion/tear above noise. |
+| **2. `1,024`-Ch Matrix (`outputs/reports/`)** | `matrix_hpc_pca_rf_svm_benchmark.json`, `matrix_mdp_optimal_policy.json`, `outputs/figures/fig_matrix_pca_mdp.png` | `22` 2D-FFT+spatial clues -> `12` PCA components (`99.93%` variance); RF/SVM (`100.0%` synthetic grid proof); MDP converged angles `0°/40°/100°/160°`. |
+| **3. Digital Twin & Fluidics (`outputs/data/`, `outputs/reports/`)** | `digital_twin_summary.json`, `digital_twin_closed_loop.csv`, `kalman_denoising_benchmark.csv`, `hagen_poiseuille_flow_profile.csv`, `oect_nernstian_calibration.csv`, `vitrimer_strain_rupture_curve.csv` | `65 s` (`1,625`-step) closed-loop trajectory (`429` proactive early warnings, `50` zero-leak breach locks); `8.6228 µL/min` laminar flow (`Re=0.60428`); Kalman `3900 -> 1399.95` EMI damping. |
+| **4. FMEA & v4.0 10K Monte Carlo (`outputs/compliance/`, `outputs/reports/`)** | `iso14971_iec62304_fmea_matrix.csv`, `fmea_fault_injection_results.json`, `v4_baremetal_pbpk_benchmark.json` | `6/6` FMEA invariants passed (`all RPN <= 60`); v4.0 `167.35 KB` static arena (`0` malloc), **`10,000/10,000` Monte Carlo fail-closed + `>3.80 mg/L` PBPK cap passes (`100.0%`)**, `max ISR = 1.63 µs < 2.0 µs`, `20%` Byzantine FedAvg (`cos +0.8139`). |
+| **5. Clinical Grid, Power & LMIC BOM (`outputs/reports/`)** | `clarke_mard_validation.json`, `power_battery_endurance.json`, `bom_lmic_cost_analysis.json`, `federated_learning_report.json` | `500`-pair synthetic Clarke (`5.75%` MARD, `99.8%` Zone A+B — explicitly contrasted with Zhang 2026 `285`-day human cohort); `0.74 Wh` battery (`1.84 h` mixed / `5.34 h` idle); `$16.83 -> $3.70` BOM; `FedAvg ε=0.5` (`64.04% -> 97.92%`). |
+| **6. 8 Generated Scratch-to-Advanced PDFs (`study_pdfs/generated_guides/`)** | `01_Foundation...pdf` through `08_Clinical_Truth...pdf` (+ `study_pdfs/INDEX.md`) | Illustrated zero-to-hero study textbooks covering layman/Feynman intuition, hardware physics, Edge AI/HASQ, Digital Twin/PBPK, **4-tier Parallelization**, FMEA/Monte Carlo, 23-solid CAD/wiring, and Clinical/BOM truth — with **zero manuscript drafts**. |
 
 ---
 
-## Repository Architecture & Verification
+## 6. Literature Gap Analysis, API & Quick Verification
 
-```text
-├── sketch.ino / diagram.json           # Rectified Wokwi ESP32-S3 simulation & schematic
-├── firmware/
-│   ├── v4_baremetal_pbpk/              # v4.0 Zero-malloc Core-1 HASQ + 10s PBPK + <2us ISR firmware
-│   ├── v3_predictive_ai/               # v3.0 Edge AI firmware + 212B INT8 header
-│   └── v1_hackathon/                   # Rectified legacy sketches (GPIO SPI-flash bug fixed)
-├── src/biosync/                        # Core Python package (edge_ai, digital_twin, federated, clinical_metrics, v4_engine)
-├── cad/                                # Build123d scripts, v3/v4 STEP/STL/GLB/BLEND, Cycles renders, SPICE .cir
-├── backend/ & dashboard/               # Zero-dep HTTP/SSE + FastAPI server + Clinical Twin Web Studio
-├── docs/                               # LITERATURE_GAP_ANALYSIS_V4.md, OpenAPI 3.1, Outputs Catalog, EGM Audit
-├── study_pdfs/                         # All 11 manuscripts, decks, extension blueprint & 4 peer-reviewed PDFs
-├── outputs/                            # 50 v3.0 verified artifacts + v4_baremetal_pbpk_benchmark.json
-└── tests/                              # test_biosync_suite.py (10 tests) + test_biosync_v4.py (5 tests) -> 15/15 OK
-```
+- **2021–2026 Literature & Software/Real-Time Gap Analysis:** [`docs/LITERATURE_GAP_ANALYSIS_V4.md`](docs/LITERATURE_GAP_ANALYSIS_V4.md)
+- **Live Clinical Backend, OpenAPI & Postman v3:** [`backend/fastapi_app.py`](backend/fastapi_app.py), [`backend/server.py`](backend/server.py), [`dashboard/index.html`](dashboard/index.html), [`docs/openapi.yaml`](docs/openapi.yaml), [`postman/`](postman/)
 
-### Quick Verification Commands
 ```bash
 pip install -r requirements.txt
 python scripts/run_all_outputs.py
 python scripts/run_v4_benchmarks.py
-python -m unittest discover -s tests -v
+python -m unittest discover -s tests -v   # Runs all 15 unit/physics/CAD/safety tests
 ```
-
-### Companion Documentation
-- **2021–2026 Literature & Software/Real-Time Gap Analysis:** [`docs/LITERATURE_GAP_ANALYSIS_V4.md`](docs/LITERATURE_GAP_ANALYSIS_V4.md)
-- **Complete Study PDFs Index:** [`study_pdfs/INDEX.md`](study_pdfs/INDEX.md)
-- **50-Output Inventory & OpenAPI Spec:** [`docs/OUTPUTS_CATALOG.md`](docs/OUTPUTS_CATALOG.md) & [`docs/openapi.yaml`](docs/openapi.yaml)
